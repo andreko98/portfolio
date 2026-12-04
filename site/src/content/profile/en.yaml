@@ -1,0 +1,32 @@
+# TODO(content): placeholder content. Replace with the profile questionnaire answers.
+name: André Kosch
+headline: Software Developer
+summary: I build web systems from back end to interface, focused on simple, secure and maintainable code.
+about:
+  - Placeholder text. Tell in 2 or 3 paragraphs who you are, what problems you like to solve and what you are looking for.
+  - This portfolio is also a lab, with games, dashboards and systems running right in the browser.
+location: Brazil
+links:
+  linkedin: https://www.linkedin.com/ # TODO(content): your profile URL
+  github: https://github.com/andreko98
+experience:
+  - company: Example Company
+    role: Software Developer
+    start: 2022-01
+    highlights:
+      - Placeholder achievement with a measurable result.
+education:
+  - institution: Example Institution
+    course: Example Degree
+    start: 2017-01
+    end: 2021-12
+skills:
+  - group: Back end
+    items: [Example A, Example B]
+  - group: Front end
+    items: [Example C, Example D]
+languages:
+  - name: Portuguese
+    level: Native
+  - name: English
+    level: Intermediate

@@ -1,0 +1,100 @@
+---
+import { PROJECT_CATEGORIES } from '../content.config';
+import type { Locale } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+import type { Project } from '../lib/content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: Project[];
+  lang: Locale;
+}
+
+const { projects, lang } = Astro.props;
+const t = useTranslations(lang);
+const usedCategories = PROJECT_CATEGORIES.filter((category) =>
+  projects.some((project) => project.data.category === category),
+);
+---
+
+<div class="gallery" data-gallery>
+  {usedCategories.length > 1 && (
+    <div class="gallery__filters" role="group" aria-label={t('filter.label')} hidden data-filters>
+      <button type="button" class="button button--ghost" aria-pressed="true" data-filter="all">
+        {t('filter.all')}
+      </button>
+      {usedCategories.map((category) => (
+        <button
+          type="button"
+          class="button button--ghost"
+          aria-pressed="false"
+          data-filter={category}
+        >
+          {t(`category.${category}`)}
+        </button>
+      ))}
+    </div>
+  )}
+  <ul class="gallery__grid">
+    {projects.map((project) => (
+      <li data-category={project.data.category}>
+        <ProjectCard project={project} lang={lang} headingLevel="h2" />
+      </li>
+    ))}
+  </ul>
+  <p role="status" class="gallery__empty" hidden data-empty>
+    {t('projects.empty')}
+  </p>
+</div>
+
+<script>
+  // Progressive enhancement: without JS every project stays visible and the filters stay hidden.
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const filters = gallery.querySelector<HTMLElement>('[data-filters]');
+    if (!filters) continue;
+
+    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const items = [...gallery.querySelectorAll<HTMLElement>('li[data-category]')];
+    const emptyMessage = gallery.querySelector<HTMLElement>('[data-empty]');
+
+    filters.hidden = false;
+    filters.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+      if (!button) return;
+
+      const selected = button.dataset.filter;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+
+      let visibleCount = 0;
+      for (const item of items) {
+        const visible = selected === 'all' || item.dataset.category === selected;
+        item.hidden = !visible;
+        if (visible) visibleCount += 1;
+      }
+      if (emptyMessage) emptyMessage.hidden = visibleCount > 0;
+    });
+  }
+</script>
+
+<style>
+  .gallery__filters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+
+  .gallery__filters [aria-pressed='true'] {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+</style>

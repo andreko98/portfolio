@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #0b1020;
+  color: #e8ecff;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b1020;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(6, 9, 18, 0.72);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.panel {
+  width: 100%;
+  max-width: 34rem;
+  text-align: center;
+  background: #141b2e;
+  border: 1px solid #2a3350;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  font-size: 1.6rem;
+}
+
+.overlay-message {
+  margin: 0.5rem 0 1rem;
+  color: #c7d0ee;
+}
+
+.instructions {
+  margin: 1rem 0;
+  font-size: 0.92rem;
+  color: #d7def5;
+  text-align: left;
+}
+
+.instructions ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.instructions li {
+  margin: 0.25rem 0;
+}
+
+.score-summary {
+  margin: 0.75rem 0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b1020;
+  background: #9b8cff;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #b3a7ff;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 1rem 1rem 1rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

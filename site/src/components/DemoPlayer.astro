@@ -1,0 +1,119 @@
+---
+import { PUBLIC_DEMOS_URL } from 'astro:env/client';
+import type { Locale } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+import { demoUrl } from '../lib/demos';
+
+interface Props {
+  title: string;
+  demoPath: string;
+  lang: Locale;
+}
+
+const { title, demoPath, lang } = Astro.props;
+const t = useTranslations(lang);
+const src = demoUrl(PUBLIC_DEMOS_URL, demoPath, lang);
+---
+
+<section class="demo" aria-labelledby="demo-heading" data-demo data-src={src} data-title={title}>
+  <h2 id="demo-heading">{t('project.demoTitle')}</h2>
+  <div class="demo__stage" data-stage>
+    <div class="demo__placeholder" data-placeholder>
+      <button type="button" class="button" data-run>
+        {t('project.run')}
+      </button>
+      <p>{t('project.runHint')}</p>
+    </div>
+  </div>
+  <div class="demo__actions">
+    <button type="button" class="button button--ghost" data-fullscreen hidden>
+      {t('project.fullscreen')}
+    </button>
+    <a class="button button--ghost" href={src} target="_blank" rel="noopener">
+      {t('project.openNewTab')}
+    </a>
+  </div>
+</section>
+
+<script>
+  // The demo lives on a separate origin and is only fetched after an explicit click,
+  // so visitors who just read the page don't download it.
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const stage = demo.querySelector<HTMLElement>('[data-stage]');
+    const runButton = demo.querySelector<HTMLButtonElement>('[data-run]');
+    const fullscreenButton = demo.querySelector<HTMLButtonElement>('[data-fullscreen]');
+    if (!stage || !runButton) continue;
+
+    runButton.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = demo.dataset.src ?? '';
+      iframe.title = demo.dataset.title ?? '';
+      iframe.className = 'demo__frame';
+      // Cross-origin demo: allow-same-origin is safe here and lets the demo use its own storage.
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      iframe.allow = 'fullscreen';
+      stage.replaceChildren(iframe);
+      iframe.focus();
+
+      if (fullscreenButton && document.fullscreenEnabled) {
+        fullscreenButton.hidden = false;
+        fullscreenButton.addEventListener('click', () => {
+          stage.requestFullscreen().catch(() => {
+            fullscreenButton.hidden = true;
+          });
+        });
+      }
+    });
+  }
+</script>
+
+<style>
+  .demo {
+    margin-block: var(--space-4);
+  }
+
+  .demo__stage {
+    display: grid;
+    aspect-ratio: 16 / 10;
+    max-height: 80vh;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .demo__stage:fullscreen {
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .demo__placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    text-align: center;
+    color: var(--color-muted);
+  }
+
+  .demo__stage :global(.demo__frame) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .demo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 40rem) {
+    .demo__stage {
+      aspect-ratio: 3 / 4;
+    }
+  }
+</style>

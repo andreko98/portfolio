@@ -1,0 +1,33 @@
+# TODO(conteúdo): conteúdo provisório. Substituir pelas respostas do questionário de perfil.
+# LGPD: não publicar telefone, endereço completo, CPF ou e-mail pessoal aqui.
+name: André Kosch
+headline: Desenvolvedor de Software
+summary: Construo sistemas web do back-end à interface, com foco em código simples, seguro e fácil de manter.
+about:
+  - Texto provisório. Conte em 2 ou 3 parágrafos quem você é, que tipo de problema gosta de resolver e o que está buscando.
+  - Este portfólio também funciona como laboratório, com jogos, dashboards e sistemas que rodam direto no navegador.
+location: Brasil
+links:
+  linkedin: https://www.linkedin.com/ # TODO(conteúdo): URL do seu perfil
+  github: https://github.com/andreko98
+experience:
+  - company: Empresa Exemplo
+    role: Desenvolvedor de Software
+    start: 2022-01
+    highlights:
+      - Conquista provisória com resultado mensurável.
+education:
+  - institution: Instituição Exemplo
+    course: Curso Exemplo
+    start: 2017-01
+    end: 2021-12
+skills:
+  - group: Back-end
+    items: [Exemplo A, Exemplo B]
+  - group: Front-end
+    items: [Exemplo C, Exemplo D]
+languages:
+  - name: Português
+    level: Nativo
+  - name: Inglês
+    level: Intermediário

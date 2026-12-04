@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { homePath, projectsPath, type Locale } from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+import { getProfile, getProjects } from '../lib/content';
+import { formatPeriod } from '../lib/format';
+
+interface Props {
+  lang: Locale;
+}
+
+const FEATURED_LIMIT = 3;
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = await getProfile(lang);
+const projects = await getProjects(lang);
+const featured = projects.filter((project) => project.data.featured).slice(0, FEATURED_LIMIT);
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.headline,
+  url: new URL(homePath(lang), Astro.site).toString(),
+  sameAs: [profile.links.linkedin, profile.links.github],
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={profile.name}
+  description={profile.summary}
+  alternates={{ pt: homePath('pt'), en: homePath('en') }}
+  jsonLd={personJsonLd}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">{profile.name}</h1>
+    <p class="hero__headline">{profile.headline}</p>
+    <p class="hero__summary">{profile.summary}</p>
+    <ul class="hero__links">
+      <li>
+        <a class="button" href={profile.links.linkedin} rel="me noopener">
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a class="button button--ghost" href={profile.links.github} rel="me noopener">
+          GitHub
+        </a>
+      </li>
+      {profile.cvPath && (
+        <li>
+          <a class="button button--ghost" href={profile.cvPath} download>
+            {t('home.downloadCv')}
+          </a>
+        </li>
+      )}
+    </ul>
+  </section>
+
+  {featured.length > 0 && (
+    <section aria-labelledby="featured-title">
+      <h2 id="featured-title">{t('home.featured')}</h2>
+      <ul class="featured">
+        {featured.map((project) => (
+          <li>
+            <ProjectCard project={project} lang={lang} />
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={projectsPath(lang)}>{t('home.allProjects')} →</a>
+      </p>
+    </section>
+  )}
+
+  <section aria-labelledby="about-title">
+    <h2 id="about-title">{t('home.about')}</h2>
+    {profile.about.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </section>
+
+  <section aria-labelledby="experience-title">
+    <h2 id="experience-title">{t('home.experience')}</h2>
+    <ol class="timeline">
+      {profile.experience.map((job) => (
+        <li>
+          <h3>
+            {job.role} · {job.company}
+          </h3>
+          <p class="timeline__period">
+            {formatPeriod(job.start, job.end, lang, t('home.present'))}
+          </p>
+          {job.highlights.length > 0 && (
+            <ul>
+              {job.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="skills-title">
+    <h2 id="skills-title">{t('home.skills')}</h2>
+    <dl class="skills">
+      {profile.skills.map((skill) => (
+        <div>
+          <dt>{skill.group}</dt>
+          <dd>
+            <ul class="tag-list">
+              {skill.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <div class="two-columns">
+    <section aria-labelledby="education-title">
+      <h2 id="education-title">{t('home.education')}</h2>
+      <ul class="plain-list">
+        {profile.education.map((item) => (
+          <li>
+            <strong>{item.course}</strong> · {item.institution}
+            <br />
+            <span class="timeline__period">
+              {formatPeriod(item.start, item.end, lang, t('home.present'))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="languages-title">
+      <h2 id="languages-title">{t('home.languages')}</h2>
+      <ul class="plain-list">
+        {profile.languages.map((language) => (
+          <li>
+            <strong>{language.name}</strong>: {language.level}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  section {
+    margin-bottom: var(--space-5);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+  }
+
+  .hero__headline {
+    margin: 0.25rem 0 0;
+    color: var(--color-accent);
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .hero__summary {
+    max-width: 40rem;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+  }
+
+  .hero__links,
+  .featured,
+  .plain-list,
+  .timeline {
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-3);
+  }
+
+  .timeline > li {
+    padding-left: var(--space-2);
+    border-left: 3px solid var(--color-border);
+    margin-bottom: var(--space-3);
+  }
+
+  .timeline h3 {
+    margin: 0;
+  }
+
+  .timeline__period {
+    margin: 0.2rem 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .skills div {
+    margin-bottom: var(--space-2);
+  }
+
+  .skills dt {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  .plain-list li {
+    margin-bottom: var(--space-1);
+  }
+
+  .two-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-3);
+  }
+</style>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bug Breaker</title>
+    <meta
+      name="description"
+      content="Bug Breaker: quebra-blocos original onde você depura bugs de código. Jogo estático, sem login, sem dependências."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <canvas id="game" role="img" aria-label="Campo de jogo Bug Breaker"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <h1 id="overlayTitle">Bug Breaker</h1>
+          <p id="overlayMessage" class="overlay-message">
+            Quebra-blocos original: quebre os bugs de código com sua raquete de debug.
+          </p>
+
+          <div id="instructions" class="instructions">
+            <p data-i18n="goal">
+              Objetivo: quebre todos os blocos-bug. Cada fase acelera a bola; você tem 3 vidas.
+            </p>
+            <ul>
+              <li data-i18n="keyControls">
+                Teclado: setas ou A/D movem; Espaço ou Enter inicia/pausa; P pausa.
+              </li>
+              <li data-i18n="mouseControls">Mouse: mova o ponteiro para posicionar a raquete.</li>
+              <li data-i18n="touchControls">Toque: arraste o dedo para mover a raquete.</li>
+            </ul>
+          </div>
+
+          <p id="scoreSummary" class="score-summary" hidden></p>
+          <button type="button" id="startBtn" class="btn">Começar</button>
+        </div>
+      </div>
+
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+
+    <noscript>
+      <p class="noscript">
+        Bug Breaker precisa de JavaScript. Ative o JavaScript no navegador. / Bug Breaker needs
+        JavaScript. Please enable JavaScript in your browser.
+      </p>
+    </noscript>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

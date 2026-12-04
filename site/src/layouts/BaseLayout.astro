@@ -1,0 +1,184 @@
+---
+import '../styles/global.css';
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  LOCALE_TAGS,
+  homePath,
+  otherLocale,
+  projectsPath,
+  type Locale,
+} from '../i18n/routes';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** Path of this same page in each language that has it. Only real translations (hreflang). */
+  alternates: Partial<Record<Locale, string>>;
+  /** Language switcher target when the page has no translation. Defaults to the other home. */
+  languageSwitchFallback?: string;
+  /** Structured data (schema.org) rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
+}
+
+const { lang, title, description, alternates, languageSwitchFallback, jsonLd } = Astro.props;
+const t = useTranslations(lang);
+const switchTo = otherLocale(lang);
+const switchHref = alternates[switchTo] ?? languageSwitchFallback ?? homePath(switchTo);
+const hreflangLinks = LOCALES.flatMap((locale) => {
+  const path = alternates[locale];
+  return path ? [{ hreflang: LOCALE_TAGS[locale], href: new URL(path, Astro.site) }] : [];
+});
+const xDefaultPath = hreflangLinks.length > 1 ? alternates[DEFAULT_LOCALE] : undefined;
+const siteName = 'André Kosch';
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Prevents "</script>" inside content from closing the JSON-LD block.
+const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { href: homePath(lang), label: t('nav.home') },
+  { href: projectsPath(lang), label: t('nav.projects') },
+];
+---
+
+<!doctype html>
+<html lang={LOCALE_TAGS[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {hreflangLinks.map((link) => (
+      <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+    ))}
+    {xDefaultPath && (
+      <link rel="alternate" hreflang="x-default" href={new URL(xDefaultPath, Astro.site)} />
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={LOCALE_TAGS[lang].replace('-', '_')} />
+    <meta name="twitter:card" content="summary" />
+    {jsonLdHtml && <script is:inline type="application/ld+json" set:html={jsonLdHtml} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {t('site.skipToContent')}
+    </a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-header__brand" href={homePath(lang)}>
+          {siteName}
+        </a>
+        <nav aria-label={t('nav.label')}>
+          <ul class="site-nav">
+            {navItems.map((item) => (
+              <li>
+                <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={switchHref}
+                hreflang={LOCALE_TAGS[switchTo]}
+                lang={LOCALE_TAGS[switchTo]}
+                aria-label={t('nav.switchLanguageLabel')}
+              >
+                {t('nav.switchLanguage')}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          © {new Date().getFullYear()} {siteName}. {t('footer.builtWith')}
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-2);
+    z-index: 10;
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border-radius: var(--radius);
+  }
+
+  .skip-link:focus {
+    top: var(--space-1);
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+  }
+
+  .site-header__brand {
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  main {
+    padding-block: var(--space-4);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+</style>
