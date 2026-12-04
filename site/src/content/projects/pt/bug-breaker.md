@@ -7,7 +7,7 @@ demoPath: /bug-breaker/
 thumbnail: ../../../assets/projects/bug-breaker.svg
 thumbnailAlt: Raquete rebatendo uma bola contra fileiras de blocos coloridos com ícones de bug.
 publishedAt: 2026-12-04
-featured: true
+featured: false
 ---
 
 ## O desafio

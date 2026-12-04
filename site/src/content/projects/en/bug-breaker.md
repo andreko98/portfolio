@@ -7,7 +7,7 @@ demoPath: /bug-breaker/
 thumbnail: ../../../assets/projects/bug-breaker.svg
 thumbnailAlt: A paddle bouncing a ball against rows of colored bricks with bug icons.
 publishedAt: 2026-12-04
-featured: true
+featured: false
 ---
 
 ## The challenge
