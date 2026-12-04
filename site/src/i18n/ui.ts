@@ -3,6 +3,8 @@ import type { Locale } from './routes.ts';
 const pt = {
   'site.skipToContent': 'Pular para o conteúdo',
   'nav.label': 'Navegação principal',
+  'site.ogImageAlt':
+    'André Koschnik, Desenvolvedor Full Stack: .NET, C#, SQL Server, Angular e TypeScript.',
   'nav.home': 'Início',
   'nav.about': 'Sobre',
   'nav.experience': 'Experiência',
@@ -52,6 +54,8 @@ export type UiKey = keyof typeof pt;
 const en: Record<UiKey, string> = {
   'site.skipToContent': 'Skip to content',
   'nav.label': 'Main navigation',
+  'site.ogImageAlt':
+    'André Koschnik, Software Engineer: .NET, C#, SQL Server, Angular and TypeScript.',
   'nav.home': 'Home',
   'nav.about': 'About',
   'nav.experience': 'Experience',
