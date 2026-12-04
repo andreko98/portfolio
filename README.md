@@ -44,11 +44,13 @@ npx wrangler pages dev demos/public --port 8788   # demos (outro terminal)
 
 ## Deploy (Cloudflare Pages)
 
-Dois projetos Pages conectados a este repositório:
+Dois projetos Pages conectados a este repositório, ambos com _root directory_ na raiz do repo
+(o `package-lock.json` do monorepo fica lá):
 
-| Projeto            | Root directory | Build command   | Output directory | Watch paths |
-| ------------------ | -------------- | --------------- | ---------------- | ----------- |
-| `andrekosch`       | `site`         | `npm run build` | `dist`           | `site/*`    |
-| `andrekosch-demos` | `demos`        | _(vazio)_       | `public`         | `demos/*`   |
+| Projeto            | Build command   | Output directory | Variáveis de ambiente                                                    | Watch paths (include)                         |
+| ------------------ | --------------- | ---------------- | ------------------------------------------------------------------------ | --------------------------------------------- |
+| `andrekosch`       | `npm run build` | `site/dist`      | `NODE_VERSION=22`, `PUBLIC_DEMOS_URL=https://andrekosch-demos.pages.dev` | `site/*`, `package.json`, `package-lock.json` |
+| `andrekosch-demos` | _(vazio)_       | `demos/public`   | `SKIP_DEPENDENCY_INSTALL=1`                                              | `demos/*`                                     |
 
-Variáveis do projeto `andrekosch`: `NODE_VERSION=22`, `PUBLIC_DEMOS_URL=https://andrekosch-demos.pages.dev`.
+Se o Cloudflare atribuir outro subdomínio (nome já em uso), atualize `site` em
+`site/astro.config.mjs`, `PUBLIC_DEMOS_URL` e o `frame-ancestors` de `demos/public/_headers`.
