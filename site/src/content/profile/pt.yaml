@@ -1,33 +1,115 @@
-# TODO(conteúdo): conteúdo provisório. Substituir pelas respostas do questionário de perfil.
-# LGPD: não publicar telefone, endereço completo, CPF ou e-mail pessoal aqui.
-name: André Kosch
-headline: Desenvolvedor de Software
-summary: Construo sistemas web do back-end à interface, com foco em código simples, seguro e fácil de manter.
+# LGPD: não publicar telefone, endereço completo, CPF/RG, data de nascimento ou e-mail pessoal aqui.
+name: André Koschnik
+headline: Desenvolvedor Full Stack
+summary: >-
+  Sou Desenvolvedor Full Stack especializado em criar e evoluir aplicações web críticas para o negócio, com foco em back-end: performance, confiabilidade e manutenibilidade. Atuo de ponta a ponta em APIs, bancos de dados e front-end, transformando requisitos complexos em sistemas estáveis em produção.
 about:
-  - Texto provisório. Conte em 2 ou 3 parágrafos quem você é, que tipo de problema gosta de resolver e o que está buscando.
-  - Este portfólio também funciona como laboratório, com jogos, dashboards e sistemas que rodam direto no navegador.
-location: Brasil
+  - >-
+    Trabalho como Desenvolvedor Full Stack há mais de seis anos, com uma base full stack sólida e foco
+    atual em back-end. Minhas principais tecnologias são .NET, C#, SQL Server, Angular e TypeScript.
+    Atuo em toda a stack, mas ultimamente tenho me dedicado mais a back-end, APIs, bancos de dados e
+    melhorias de sistemas.
+  - >-
+    Comecei a carreira mais voltado ao front-end, principalmente com Angular. Com a experiência, fui
+    me interessando cada vez mais por back-end e bancos de dados, o que me levou a atuar como Desenvolvedor Full Stack. Depois me tornei sócio da Acimit Labs, onde hoje presto serviços de
+    desenvolvimento e consultoria para projetos de diferentes clientes.
+  - >-
+    Uma das coisas de que mais gosto é resolver problemas técnicos e melhorar sistemas existentes.
+    Em um caso, um relatório levava mais de três minutos para ser gerado; investiguei o processamento
+    na API e no banco de dados, identifiquei o gargalo e otimizei a implementação, reduzindo o tempo
+    para menos de cinco segundos. Também apoio e oriento desenvolvedores menos experientes com
+    dúvidas técnicas, depuração e regras de negócio.
+  - >-
+    No dia a dia, uso ferramentas de IA para pesquisar soluções, explorar abordagens diferentes e
+    acelerar tarefas repetitivas, sempre revisando e validando o resultado para manter a qualidade do
+    código.
+location: Florianópolis, Santa Catarina, Brasil · Disponível para remoto, híbrido ou presencial, conforme a localização
 links:
-  linkedin: https://www.linkedin.com/ # TODO(conteúdo): URL do seu perfil
+  linkedin: https://www.linkedin.com/in/andre-koschnik/
   github: https://github.com/andreko98
+cvPath: /cv/andre-koschnik-cv-pt.pdf
+certificationsUrl: https://www.linkedin.com/in/andre-koschnik/details/certifications/
 experience:
-  - company: Empresa Exemplo
-    role: Desenvolvedor de Software
-    start: 2022-01
+  - company: Acimit Labs
+    role: Desenvolvedor Full Stack
+    start: 2023-06
+    description: >-
+      Como Desenvolvedor Full Stack, desenvolvo e otimizo aplicações que apoiam processos
+      operacionais de distribuidoras de energia em diversas regiões do Brasil. A plataforma gerencia
+      ordens de serviço e operações de campo ligadas à manutenção de infraestrutura, apoiando
+      diretamente a execução dos serviços e a eficiência operacional. Atuo em front-end, back-end,
+      APIs e bancos de dados, contribuindo com melhorias na plataforma principal, novos projetos e
+      soluções white-label configuráveis para diferentes clientes.
     highlights:
-      - Conquista provisória com resultado mensurável.
+      - Reduzi o tempo de geração de relatórios e de carregamento de dados de vários minutos para poucos segundos, com redução de mais de 90% no tempo de processamento nos cenários otimizados.
+      - Otimizei consultas SQL, endpoints de API e fluxos de processamento de dados, melhorando a responsividade para usuários que trabalham com grandes volumes de dados operacionais.
+      - Isolei funcionalidades de alto consumo de recursos da API principal em um serviço dedicado, reduzindo o impacto no processamento central e aumentando a estabilidade do sistema.
+      - Desenvolvo APIs REST, dashboards, relatórios, exportações, jobs em segundo plano e soluções white-label reutilizáveis para diferentes clientes e regras de negócio.
+      - Oriento desenvolvedores juniores e contribuo com decisões técnicas sobre arquitetura, evolução do banco de dados, escalabilidade e performance.
+    stack: [.NET, C#, SQL Server, Angular, TypeScript, ASP.NET Core, Entity Framework, REST API]
+  - company: Acimit Labs
+    role: Desenvolvedor Front End
+    start: 2020-02
+    end: 2023-06
+    description: >-
+      Como Desenvolvedor Front End, foquei no design e no desenvolvimento de aplicações web e
+      interfaces responsivas, com ênfase em usabilidade, consistência visual, performance e uma
+      arquitetura de front-end fácil de manter. Trabalhei junto a designers, desenvolvedores back-end
+      e stakeholders para transformar requisitos de negócio e conceitos de design em experiências web
+      funcionais e intuitivas.
+    highlights:
+      - Desenvolvi aplicações web responsivas e interativas com Angular, TypeScript, HTML e CSS.
+      - Criei componentes de interface reutilizáveis e fáceis de manter, aumentando a consistência e acelerando o desenvolvimento de funcionalidades.
+      - Desenvolvi interfaces personalizadas e white-label, adaptando identidade visual, layouts e elementos visuais aos requisitos de cada cliente.
+      - Otimizei a performance do front-end e garanti comportamento consistente entre navegadores, tamanhos de tela e dispositivos.
+    stack: [Angular, TypeScript, HTML, CSS]
 education:
-  - institution: Instituição Exemplo
-    course: Curso Exemplo
-    start: 2017-01
-    end: 2021-12
+  - institution: Faculdade Digital Descomplica
+    course: Bacharelado em Ciência da Computação
+    start: 2023-01
 skills:
   - group: Back-end
-    items: [Exemplo A, Exemplo B]
+    items: [C#, .NET, ASP.NET Core, Desenvolvimento de APIs REST, Entity Framework, POO]
   - group: Front-end
-    items: [Exemplo C, Exemplo D]
+    items:
+      [
+        Angular,
+        JavaScript,
+        TypeScript,
+        Design Responsivo,
+        Bootstrap,
+        Kendo UI,
+        Chart.js,
+        Desenvolvimento White-Label,
+      ]
+  - group: Bancos de dados
+    items:
+      [
+        SQL Server,
+        MongoDB,
+        Modelagem de Dados,
+        Otimização de Consultas,
+        Migrações de Banco de Dados,
+      ]
+  - group: DevOps e ferramentas
+    items: [Git, Azure DevOps, Visual Studio, Visual Studio Code]
+  - group: Arquitetura e engenharia
+    items:
+      [
+        Arquitetura de Software,
+        Design Patterns,
+        Princípios SOLID,
+        Clean Code,
+        Otimização de Performance,
+        Integração de Sistemas,
+        Troubleshooting e Depuração,
+      ]
+  - group: UI/UX e produto
+    items: [Figma, Wireframes, Prototipação, UX/UI]
+  - group: Entrega
+    items: [Metodologias Ágeis, Scrum, Testes de Software, Mentalidade orientada a testes]
 languages:
   - name: Português
     level: Nativo
   - name: Inglês
-    level: Intermediário
+    level: Avançado (C1)

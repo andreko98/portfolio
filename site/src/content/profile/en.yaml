@@ -1,32 +1,110 @@
-# TODO(content): placeholder content. Replace with the profile questionnaire answers.
-name: André Kosch
-headline: Software Developer
-summary: I build web systems from back end to interface, focused on simple, secure and maintainable code.
+# LGPD: do not publish phone number, full address, CPF/RG, birth date or personal e-mail here.
+name: André Koschnik
+headline: Software Engineer
+summary: >-
+  I'm a Software Engineer building and evolving business-critical web applications, with a backend focus on performance, reliability and maintainability. I work end-to-end across APIs, databases and frontend, turning complex business requirements into stable production systems.
 about:
-  - Placeholder text. Tell in 2 or 3 paragraphs who you are, what problems you like to solve and what you are looking for.
-  - This portfolio is also a lab, with games, dashboards and systems running right in the browser.
-location: Brazil
+  - >-
+    I've been working as a Software Engineer for over six years, with a strong full-stack
+    background and a current focus on backend development. My main technologies are .NET, C#, SQL
+    Server, Angular, and TypeScript. I work across the entire stack, but recently I've been focusing
+    more on backend, APIs, databases, and system improvements.
+  - >-
+    I started my career more focused on frontend development, mainly with Angular, but as I gained
+    experience, I became increasingly interested in backend development and databases. That led me
+    to become a Software Engineer. Later, I became a business partner at Acimit Labs, where I
+    currently provide software development and consulting services for different client projects.
+  - >-
+    One of the things I enjoy most is solving technical problems and improving existing systems. For
+    example, I worked on a report that was taking more than three minutes to generate. After
+    investigating the API and database processing, I identified the bottleneck and optimized the
+    implementation, reducing the generation time to less than five seconds. I also regularly support
+    and mentor less experienced developers, helping with technical questions, debugging, and business
+    rules.
+  - >-
+    I also use AI tools in my daily workflow to research solutions, explore different approaches,
+    and speed up repetitive tasks, while always reviewing and validating the results to maintain code
+    quality.
+location: Florianópolis, Santa Catarina, Brazil · Open to remote, hybrid or on-site roles, depending on location
 links:
-  linkedin: https://www.linkedin.com/ # TODO(content): your profile URL
+  linkedin: https://www.linkedin.com/in/andre-koschnik/
   github: https://github.com/andreko98
+cvPath: /cv/andre-koschnik-cv-en.pdf
+certificationsUrl: https://www.linkedin.com/in/andre-koschnik/details/certifications/
 experience:
-  - company: Example Company
-    role: Software Developer
-    start: 2022-01
+  - company: Acimit Labs
+    role: Software Engineer
+    start: 2023-06
+    description: >-
+      As a Software Engineer, I develop and optimize full-stack applications supporting
+      operational processes for energy distribution companies across multiple regions of Brazil. The
+      platform manages service orders and field operations related to infrastructure maintenance,
+      supporting processes that directly contribute to service execution and operational efficiency.
+      I work across front-end, back-end, APIs, and databases, contributing to core platform
+      improvements, new projects, and configurable white-label solutions for different clients.
     highlights:
-      - Placeholder achievement with a measurable result.
+      - Reduced report and data-loading times from several minutes to just a few seconds, achieving over 90% reduction in processing time in optimized scenarios.
+      - Optimized SQL queries, API endpoints, and data-processing workflows, improving responsiveness for users working with large operational datasets.
+      - Isolated resource-intensive functionality from the main API into a dedicated service, reducing its impact on core processing and improving system stability.
+      - Develop REST APIs, dashboards, reports, exports, background jobs, and reusable white-label solutions for different clients and business rules.
+      - Mentor junior developers and contribute to technical decisions involving architecture, database evolution, scalability, and system performance.
+    stack: [.NET, C#, SQL Server, Angular, TypeScript, ASP.NET Core, Entity Framework, REST API]
+  - company: Acimit Labs
+    role: Front End Developer
+    start: 2020-02
+    end: 2023-06
+    description: >-
+      As a Front-End Developer, I focused on designing and developing responsive web applications and
+      user interfaces with an emphasis on usability, visual consistency, performance, and maintainable
+      front-end architecture. I worked closely with designers, back-end developers, and stakeholders
+      to transform business requirements and design concepts into functional and intuitive web
+      experiences.
+    highlights:
+      - Develop responsive and interactive web applications using Angular, TypeScript, HTML, and CSS.
+      - Build reusable and maintainable UI components to improve consistency and accelerate feature development.
+      - Develop customized and white-label interfaces, adapting branding, layouts, and visual elements to different client requirements.
+      - Optimize front-end performance and ensure consistent behavior across browsers, screen sizes, and devices.
+    stack: [Angular, TypeScript, HTML, CSS]
 education:
-  - institution: Example Institution
-    course: Example Degree
-    start: 2017-01
-    end: 2021-12
+  - institution: Faculdade Digital Descomplica
+    course: Bachelor's in Computer Science
+    start: 2023-01
 skills:
-  - group: Back end
-    items: [Example A, Example B]
-  - group: Front end
-    items: [Example C, Example D]
+  - group: Backend Development
+    items: [C#, .NET, ASP.NET Core, REST API Development, Entity Framework, OOP]
+  - group: Frontend Development
+    items:
+      [
+        Angular,
+        JavaScript,
+        TypeScript,
+        Responsive Design,
+        Bootstrap,
+        Kendo UI,
+        Chart.js,
+        White-Label Development,
+      ]
+  - group: Databases
+    items: [SQL Server, MongoDB, Database Modeling, Query Optimization, Database Migrations]
+  - group: DevOps & Tools
+    items: [Git, Azure DevOps, Visual Studio, Visual Studio Code]
+  - group: Architecture & Engineering
+    items:
+      [
+        Software Architecture,
+        Design Patterns,
+        SOLID Principles,
+        Clean Code,
+        Performance Optimization,
+        System Integration,
+        Troubleshooting & Debugging,
+      ]
+  - group: UI/UX & Product
+    items: [Figma, Wireframing, Prototyping, UX/UI]
+  - group: Delivery
+    items: [Agile Methodologies, Scrum, Software Testing, Test-Driven Mindset]
 languages:
   - name: Portuguese
     level: Native
   - name: English
-    level: Intermediate
+    level: Advanced (C1)

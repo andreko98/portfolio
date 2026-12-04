@@ -1,4 +1,4 @@
-# Portfólio — André Kosch
+# Portfólio — André Koschnik
 
 Site pessoal bilíngue (PT/EN) com informações profissionais e uma vitrine de mini-projetos
 (jogos, dashboards, sistemas) que rodam direto no navegador, sem login e sem custo de hospedagem.

@@ -13,9 +13,11 @@ const pt = {
   'home.experience': 'Experiência',
   'home.skills': 'Habilidades',
   'home.education': 'Formação',
+  'home.certifications': 'Veja minhas certificações no LinkedIn',
   'home.languages': 'Idiomas',
   'home.downloadCv': 'Baixar CV (PDF)',
   'home.present': 'atual',
+  'home.inProgress': 'em andamento',
   'projects.title': 'Projetos',
   'projects.description':
     'Jogos, dashboards e sistemas que rodam aqui mesmo, direto no navegador, sem login.',
@@ -52,9 +54,11 @@ const en: Record<UiKey, string> = {
   'home.experience': 'Experience',
   'home.skills': 'Skills',
   'home.education': 'Education',
+  'home.certifications': 'See my certifications on LinkedIn',
   'home.languages': 'Languages',
   'home.downloadCv': 'Download résumé (PDF)',
   'home.present': 'Present',
+  'home.inProgress': 'in progress',
   'projects.title': 'Projects',
   'projects.description':
     'Games, dashboards and systems that run right here in your browser, no sign-in required.',

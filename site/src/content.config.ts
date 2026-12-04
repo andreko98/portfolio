@@ -37,6 +37,8 @@ const profile = defineCollection({
     about: z.array(z.string().min(1)).min(1),
     location: z.string().optional(),
     links: z.object({ linkedin: z.url(), github: z.url() }),
+    /** Where the full certification list lives (e.g. the LinkedIn certifications page). */
+    certificationsUrl: z.url().optional(),
     cvPath: z
       .string()
       .regex(/^\/cv\/[\w-]+\.pdf$/)
@@ -47,7 +49,9 @@ const profile = defineCollection({
         role: z.string().min(1),
         start: yearMonth,
         end: yearMonth.optional(),
+        description: z.string().min(1).optional(),
         highlights: z.array(z.string().min(1)).default([]),
+        stack: z.array(z.string().min(1)).default([]),
       }),
     ),
     education: z.array(

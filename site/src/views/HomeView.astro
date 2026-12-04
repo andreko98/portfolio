@@ -38,6 +38,7 @@ const personJsonLd = {
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">{profile.name}</h1>
     <p class="hero__headline">{profile.headline}</p>
+    {profile.location && <p class="hero__location">{profile.location}</p>}
     <p class="hero__summary">{profile.summary}</p>
     <ul class="hero__links">
       <li>
@@ -94,10 +95,18 @@ const personJsonLd = {
           <p class="timeline__period">
             {formatPeriod(job.start, job.end, lang, t('home.present'))}
           </p>
+          {job.description && <p>{job.description}</p>}
           {job.highlights.length > 0 && (
             <ul>
               {job.highlights.map((highlight) => (
                 <li>{highlight}</li>
+              ))}
+            </ul>
+          )}
+          {job.stack.length > 0 && (
+            <ul class="tag-list" aria-label={t('project.stack')}>
+              {job.stack.map((tech) => (
+                <li>{tech}</li>
               ))}
             </ul>
           )}
@@ -133,11 +142,18 @@ const personJsonLd = {
             <strong>{item.course}</strong> · {item.institution}
             <br />
             <span class="timeline__period">
-              {formatPeriod(item.start, item.end, lang, t('home.present'))}
+              {formatPeriod(item.start, item.end, lang, t('home.inProgress'))}
             </span>
           </li>
         ))}
       </ul>
+      {profile.certificationsUrl && (
+        <p>
+          <a href={profile.certificationsUrl} rel="noopener">
+            {t('home.certifications')} →
+          </a>
+        </p>
+      )}
     </section>
 
     <section aria-labelledby="languages-title">
@@ -168,6 +184,11 @@ const personJsonLd = {
     color: var(--color-accent);
     font-size: 1.3rem;
     font-weight: 600;
+  }
+
+  .hero__location {
+    margin: 0.25rem 0 0;
+    color: var(--color-muted);
   }
 
   .hero__summary {
@@ -204,6 +225,10 @@ const personJsonLd = {
 
   .timeline h3 {
     margin: 0;
+  }
+
+  .timeline .tag-list {
+    margin-top: var(--space-1);
   }
 
   .timeline__period {
