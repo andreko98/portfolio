@@ -20,15 +20,27 @@ const projects = await getProjects(lang);
   description={t('projects.description')}
   alternates={{ pt: projectsPath('pt'), en: projectsPath('en') }}
 >
-  <h1>{t('projects.title')}</h1>
-  <p class="intro">{t('projects.description')}</p>
+  <header class="page-header">
+    <p class="eyebrow">~/{t('projects.title').toLowerCase()}</p>
+    <h1>{t('projects.title')}</h1>
+    <p class="intro">{t('projects.description')}</p>
+  </header>
   <ProjectGallery projects={projects} lang={lang} />
 </BaseLayout>
 
 <style>
+  .page-header {
+    padding-block: var(--space-3) var(--space-4);
+  }
+
+  .page-header h1 {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(2.2rem, 5vw, 3rem);
+  }
+
   .intro {
-    max-width: 40rem;
+    max-width: var(--reading-width);
     color: var(--color-muted);
-    margin-bottom: var(--space-4);
+    font-size: 1.1rem;
   }
 </style>

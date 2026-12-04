@@ -13,16 +13,27 @@ interface Props {
 const { title, demoPath, lang } = Astro.props;
 const t = useTranslations(lang);
 const src = demoUrl(PUBLIC_DEMOS_URL, demoPath, lang);
+const displayUrl = `${new URL(src).host}${demoPath}`;
 ---
 
 <section class="demo" aria-labelledby="demo-heading" data-demo data-src={src} data-title={title}>
-  <h2 id="demo-heading">{t('project.demoTitle')}</h2>
-  <div class="demo__stage" data-stage>
-    <div class="demo__placeholder" data-placeholder>
-      <button type="button" class="button" data-run>
-        {t('project.run')}
-      </button>
-      <p>{t('project.runHint')}</p>
+  <h2 id="demo-heading" class="visually-hidden">
+    {t('project.demoTitle')}
+  </h2>
+  <div class="demo__window card">
+    <div class="demo__bar" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <p class="demo__url">{displayUrl}</p>
+    </div>
+    <div class="demo__stage" data-stage>
+      <div class="demo__placeholder" data-placeholder>
+        <button type="button" class="button" data-run>
+          {t('project.run')}
+        </button>
+        <p>{t('project.runHint')}</p>
+      </div>
     </div>
   </div>
   <div class="demo__actions">
@@ -69,7 +80,42 @@ const src = demoUrl(PUBLIC_DEMOS_URL, demoPath, lang);
 
 <style>
   .demo {
-    margin-block: var(--space-4);
+    margin-block: var(--space-4) var(--space-5);
+  }
+
+  .demo__window {
+    overflow: hidden;
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.55);
+  }
+
+  .demo__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-2);
+  }
+
+  .demo__bar span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+  }
+
+  .demo__url {
+    flex: 1;
+    margin: 0 0 0 0.75rem;
+    padding: 0.15rem 0.75rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .demo__stage {
@@ -77,25 +123,28 @@ const src = demoUrl(PUBLIC_DEMOS_URL, demoPath, lang);
     aspect-ratio: 16 / 10;
     max-height: 80vh;
     width: 100%;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
+    background:
+      radial-gradient(var(--color-grid-dot) 1px, transparent 1px) 0 0 / 22px 22px,
+      var(--color-surface);
   }
 
   .demo__stage:fullscreen {
     max-height: none;
-    border-radius: 0;
   }
 
   .demo__placeholder {
     display: grid;
     place-content: center;
     justify-items: center;
-    gap: var(--space-1);
+    gap: var(--space-2);
     padding: var(--space-2);
     text-align: center;
     color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .demo__placeholder p {
+    margin: 0;
   }
 
   .demo__stage :global(.demo__frame) {
@@ -107,7 +156,7 @@ const src = demoUrl(PUBLIC_DEMOS_URL, demoPath, lang);
   .demo__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1);
+    gap: 0.6rem;
     margin-top: var(--space-2);
   }
 

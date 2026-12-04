@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import { homePath, projectsPath, type Locale } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
 import { getProfile, getProjects } from '../lib/content';
@@ -11,12 +12,22 @@ interface Props {
 }
 
 const FEATURED_LIMIT = 3;
+const CODE_CARD_STACK_LIMIT = 4;
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const profile = await getProfile(lang);
 const projects = await getProjects(lang);
 const featured = projects.filter((project) => project.data.featured).slice(0, FEATURED_LIMIT);
+
+const currentJob = profile.experience[0];
+const careerStartYear = Math.min(...profile.experience.map((job) => Number(job.start.slice(0, 4))));
+const codeCard = {
+  name: profile.name,
+  role: profile.headline,
+  stack: currentJob?.stack.slice(0, CODE_CARD_STACK_LIMIT) ?? [],
+  since: careerStartYear,
+};
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -36,68 +47,83 @@ const personJsonLd = {
   jsonLd={personJsonLd}
 >
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">{profile.name}</h1>
-    <p class="hero__headline">{profile.headline}</p>
-    {profile.location && <p class="hero__location">{profile.location}</p>}
-    <p class="hero__summary">{profile.summary}</p>
-    <ul class="hero__links">
-      <li>
-        <a class="button" href={profile.links.linkedin} rel="me noopener">
-          LinkedIn
-        </a>
-      </li>
-      <li>
-        <a class="button button--ghost" href={profile.links.github} rel="me noopener">
-          GitHub
-        </a>
-      </li>
-      {profile.cvPath && (
+    <div class="hero__content">
+      <p class="eyebrow">{profile.headline}</p>
+      <h1 id="hero-title">{profile.name}</h1>
+      <p class="hero__summary">{profile.summary}</p>
+      {profile.location && (
+        <p class="hero__location mono">
+          <span aria-hidden="true">◉ </span>
+          {profile.location}
+        </p>
+      )}
+      <ul class="hero__links">
         <li>
-          <a class="button button--ghost" href={profile.cvPath} download>
-            {t('home.downloadCv')}
+          <a class="button" href={profile.links.linkedin} rel="me noopener">
+            LinkedIn
           </a>
         </li>
-      )}
-    </ul>
-  </section>
-
-  {featured.length > 0 && (
-    <section aria-labelledby="featured-title">
-      <h2 id="featured-title">{t('home.featured')}</h2>
-      <ul class="featured">
-        {featured.map((project) => (
+        <li>
+          <a class="button button--ghost" href={profile.links.github} rel="me noopener">
+            GitHub
+          </a>
+        </li>
+        {profile.cvPath && (
           <li>
-            <ProjectCard project={project} lang={lang} />
+            <a class="button button--ghost" href={profile.cvPath} download>
+              {t('home.downloadCv')}
+            </a>
           </li>
-        ))}
+        )}
       </ul>
-      <p>
-        <a href={projectsPath(lang)}>{t('home.allProjects')} →</a>
-      </p>
-    </section>
-  )}
+    </div>
 
-  <section aria-labelledby="about-title">
-    <h2 id="about-title">{t('home.about')}</h2>
-    {profile.about.map((paragraph) => (
-      <p>{paragraph}</p>
-    ))}
+    <!-- Decorative summary of the profile, already available as text above. -->
+    <div class="code-card card" aria-hidden="true">
+      <div class="code-card__bar">
+        <span></span>
+        <span></span>
+        <span></span>
+        <p class="code-card__file mono">profile.ts</p>
+      </div>
+      <pre class="code-card__body"><code><span class="tok-key">const</span> developer = {"{"}
+  <span class="tok-prop">name</span>: <span class="tok-str">'{codeCard.name}'</span>,
+  <span class="tok-prop">role</span>: <span class="tok-str">'{codeCard.role}'</span>,
+  <span class="tok-prop">stack</span>: [{codeCard.stack.map((tech, index) => (
+  <Fragment><span class="tok-str">'{tech}'</span>{index < codeCard.stack.length - 1 && ', '}</Fragment>
+))}],
+  <span class="tok-prop">since</span>: <span class="tok-num">{codeCard.since}</span>,
+{"}"};</code></pre>
+    </div>
   </section>
 
-  <section aria-labelledby="experience-title">
-    <h2 id="experience-title">{t('home.experience')}</h2>
+  <section class="section" aria-labelledby="about">
+    <SectionHeading id="about" index={1}>
+      {t('home.about')}
+    </SectionHeading>
+    <div class="about">
+      {profile.about.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="experience">
+    <SectionHeading id="experience" index={2}>
+      {t('home.experience')}
+    </SectionHeading>
     <ol class="timeline">
       {profile.experience.map((job) => (
-        <li>
-          <h3>
-            {job.role} · {job.company}
-          </h3>
-          <p class="timeline__period">
-            {formatPeriod(job.start, job.end, lang, t('home.present'))}
-          </p>
-          {job.description && <p>{job.description}</p>}
+        <li class="timeline__item">
+          <div class="timeline__header">
+            <h3>{job.role}</h3>
+            <p class="timeline__meta mono">
+              {job.company} · {formatPeriod(job.start, job.end, lang, t('home.present'))}
+            </p>
+          </div>
+          {job.description && <p class="timeline__description">{job.description}</p>}
           {job.highlights.length > 0 && (
-            <ul>
+            <ul class="timeline__highlights">
               {job.highlights.map((highlight) => (
                 <li>{highlight}</li>
               ))}
@@ -115,92 +141,156 @@ const personJsonLd = {
     </ol>
   </section>
 
-  <section aria-labelledby="skills-title">
-    <h2 id="skills-title">{t('home.skills')}</h2>
-    <dl class="skills">
+  <section class="section" aria-labelledby="skills">
+    <SectionHeading id="skills" index={3}>
+      {t('home.skills')}
+    </SectionHeading>
+    <ul class="skills">
       {profile.skills.map((skill) => (
-        <div>
-          <dt>{skill.group}</dt>
-          <dd>
-            <ul class="tag-list">
-              {skill.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
+        <li class="skills__group card">
+          <h3 class="skills__title mono">{skill.group}</h3>
+          <ul class="tag-list">
+            {skill.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 
-  <div class="two-columns">
-    <section aria-labelledby="education-title">
-      <h2 id="education-title">{t('home.education')}</h2>
-      <ul class="plain-list">
-        {profile.education.map((item) => (
+  {featured.length > 0 && (
+    <section class="section" aria-labelledby="featured">
+      <SectionHeading id="featured" index={4}>
+        {t('home.featured')}
+      </SectionHeading>
+      <ul class="featured">
+        {featured.map((project) => (
           <li>
-            <strong>{item.course}</strong> · {item.institution}
-            <br />
-            <span class="timeline__period">
-              {formatPeriod(item.start, item.end, lang, t('home.inProgress'))}
-            </span>
+            <ProjectCard project={project} lang={lang} />
           </li>
         ))}
       </ul>
-      {profile.certificationsUrl && (
-        <p>
+      <p class="section__more">
+        <a href={projectsPath(lang)}>{t('home.allProjects')} →</a>
+      </p>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="education">
+    <SectionHeading id="education" index={featured.length > 0 ? 5 : 4}>
+      {t('home.education')}
+    </SectionHeading>
+    <div class="info-grid">
+      <div class="info-card card">
+        <ul class="plain-list">
+          {profile.education.map((item) => (
+            <li>
+              <h3 class="info-card__title">{item.course}</h3>
+              <p class="info-card__meta mono">
+                {item.institution} ·{' '}
+                {formatPeriod(item.start, item.end, lang, t('home.inProgress'))}
+              </p>
+            </li>
+          ))}
+        </ul>
+        {profile.certificationsUrl && (
           <a href={profile.certificationsUrl} rel="noopener">
             {t('home.certifications')} →
           </a>
-        </p>
-      )}
-    </section>
+        )}
+      </div>
+      <div class="info-card card">
+        <h3 class="info-card__title">{t('home.languages')}</h3>
+        <ul class="plain-list">
+          {profile.languages.map((language) => (
+            <li class="language">
+              <span>{language.name}</span>
+              <span class="mono">{language.level}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section aria-labelledby="languages-title">
-      <h2 id="languages-title">{t('home.languages')}</h2>
-      <ul class="plain-list">
-        {profile.languages.map((language) => (
-          <li>
-            <strong>{language.name}</strong>: {language.level}
-          </li>
-        ))}
-      </ul>
-    </section>
-  </div>
+  <section class="contact card" aria-labelledby="contact-title">
+    <h2 id="contact-title">{t('home.contactTitle')}</h2>
+    <p>{t('home.contactText')}</p>
+    <ul class="hero__links">
+      <li>
+        <a class="button" href={profile.links.linkedin} rel="me noopener">
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a class="button button--ghost" href={profile.links.github} rel="me noopener">
+          GitHub
+        </a>
+      </li>
+    </ul>
+  </section>
 </BaseLayout>
 
 <style>
-  section {
-    margin-bottom: var(--space-5);
+  .section {
+    margin-top: var(--space-6);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-3);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    /* Spans the viewport width without causing horizontal scroll (1rem stays under the fade). */
+    inset: -2rem calc(50% - 50vw + 1rem);
+    z-index: -1;
+    background-image: radial-gradient(var(--color-grid-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 60% 70% at 60% 40%, #000 20%, transparent 75%);
+    pointer-events: none;
   }
 
   .hero h1 {
-    margin: 0;
-    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    margin: 0 0 var(--space-2);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
   }
 
-  .hero__headline {
-    margin: 0.25rem 0 0;
-    color: var(--color-accent);
-    font-size: 1.3rem;
-    font-weight: 600;
-  }
-
-  .hero__location {
-    margin: 0.25rem 0 0;
-    color: var(--color-muted);
+  .hero .eyebrow {
+    font-size: 0.9rem;
   }
 
   .hero__summary {
-    max-width: 40rem;
+    max-width: 38rem;
     color: var(--color-muted);
     font-size: 1.1rem;
+  }
+
+  .hero__location {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .hero__location span {
+    color: var(--color-accent);
   }
 
   .hero__links,
   .featured,
   .plain-list,
-  .timeline {
+  .timeline,
+  .skills {
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -208,55 +298,258 @@ const personJsonLd = {
   .hero__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1);
+    gap: 0.6rem;
+    margin-top: var(--space-3);
   }
 
+  /* Code card */
+  .code-card {
+    overflow: hidden;
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.55);
+  }
+
+  .code-card__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-2);
+  }
+
+  .code-card__bar span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+  }
+
+  .code-card__file {
+    margin: 0 0 0 0.6rem;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+  }
+
+  .code-card__body {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.5rem;
+    overflow-x: auto;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.8;
+  }
+
+  .tok-key {
+    color: var(--color-code-key);
+  }
+
+  .tok-prop {
+    color: var(--color-accent);
+  }
+
+  .tok-str,
+  .tok-num {
+    color: var(--color-code-string);
+  }
+
+  /* About */
+  .about {
+    max-width: var(--reading-width);
+    color: var(--color-muted);
+    font-size: 1.05rem;
+  }
+
+  .about p:first-child {
+    color: var(--color-text);
+  }
+
+  /* Experience timeline */
+  .timeline {
+    position: relative;
+    max-width: 52rem;
+  }
+
+  .timeline__item {
+    position: relative;
+    padding: 0 0 var(--space-4) var(--space-4);
+    border-left: 1px solid var(--color-border-strong);
+  }
+
+  .timeline__item:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    top: 0.35rem;
+    left: -0.4rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+
+  .timeline__header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .timeline__meta {
+    margin: 0.2rem 0 var(--space-2);
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .timeline__description {
+    color: var(--color-muted);
+  }
+
+  .timeline__highlights {
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline__highlights li {
+    position: relative;
+    margin-bottom: 0.5rem;
+    padding-left: 1.4rem;
+  }
+
+  .timeline__highlights li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  /* Skills */
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-2);
+  }
+
+  .skills__group {
+    padding: var(--space-3);
+    transition: border-color var(--transition);
+  }
+
+  .skills__group:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .skills__title {
+    margin: 0 0 var(--space-2);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* Featured projects */
   .featured {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--space-3);
   }
 
-  .timeline > li {
-    padding-left: var(--space-2);
-    border-left: 3px solid var(--color-border);
-    margin-bottom: var(--space-3);
+  .section__more {
+    margin-top: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
   }
 
-  .timeline h3 {
-    margin: 0;
+  /* Education and languages */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-2);
   }
 
-  .timeline .tag-list {
-    margin-top: var(--space-1);
+  .info-card {
+    padding: var(--space-3);
   }
 
-  .timeline__period {
-    margin: 0.2rem 0;
+  .info-card__title {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+  }
+
+  .info-card__meta {
+    margin: 0 0 var(--space-2);
     color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+
+  .info-card a {
     font-size: 0.9rem;
   }
 
-  .skills div {
-    margin-bottom: var(--space-2);
+  .language {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: 0.6rem;
+    border-bottom: 1px dashed var(--color-border);
   }
 
-  .skills dt {
-    font-weight: 600;
-    margin-bottom: 0.3rem;
+  .language:last-child {
+    border-bottom: 0;
   }
 
-  .skills dd {
-    margin: 0;
+  .language .mono {
+    color: var(--color-muted);
+    font-size: 0.82rem;
   }
 
-  .plain-list li {
-    margin-bottom: var(--space-1);
+  /* Contact */
+  .contact {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    text-align: center;
+    background:
+      radial-gradient(40rem 14rem at 50% 0%, var(--color-accent-soft), transparent 70%),
+      var(--color-surface);
   }
 
-  .two-columns {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: var(--space-3);
+  .contact h2 {
+    margin-top: 0;
+  }
+
+  .contact p {
+    max-width: 34rem;
+    margin-inline: auto;
+    color: var(--color-muted);
+  }
+
+  .contact .hero__links {
+    justify-content: center;
+  }
+
+  @media (max-width: 56rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    /* Decorative only; the same data is in the hero text. */
+    .code-card {
+      display: none;
+    }
+
+    .timeline__item {
+      padding-left: var(--space-3);
+    }
+
+    .contact {
+      padding: var(--space-3);
+    }
   }
 </style>

@@ -80,21 +80,35 @@ const usedCategories = PROJECT_CATEGORIES.filter((category) =>
   .gallery__filters:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1);
-    margin-bottom: var(--space-3);
+    gap: 0.5rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .gallery__filters .button {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
   }
 
   .gallery__filters [aria-pressed='true'] {
-    background: var(--color-accent);
-    color: var(--color-accent-contrast);
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
   }
 
   .gallery__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--space-3);
     padding: 0;
     margin: 0;
     list-style: none;
+  }
+
+  .gallery__empty {
+    color: var(--color-muted);
   }
 </style>
