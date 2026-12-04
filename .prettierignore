@@ -6,4 +6,5 @@ package-lock.json
 site/public/favicon.ico
 demos/public/vendor/
 demos/public/room-booking/
+demos/public/sql-benchmark/
 .angular/

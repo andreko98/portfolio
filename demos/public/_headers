@@ -9,3 +9,7 @@
 # Third-party libraries are vendored under a versioned path, so they never change in place.
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Vite output is content-hashed, so these files never change in place either.
+/sql-benchmark/assets/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -24,3 +24,6 @@ Thumbs.db
 # Angular build output and cache (built on deploy)
 demos/public/room-booking/
 .angular/
+
+# Vite build output (built on deploy)
+demos/public/sql-benchmark/

@@ -12,6 +12,7 @@ export default tseslint.config(
       '**/.wrangler/',
       'demos/public/vendor/',
       'demos/public/room-booking/',
+      'demos/public/sql-benchmark/',
       '**/.angular/',
     ],
   },
@@ -24,7 +25,7 @@ export default tseslint.config(
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['demos/**/*.js'],
+    files: ['demos/**/*.{js,ts}'],
     languageOptions: { globals: globals.browser, sourceType: 'module' },
   },
 );
