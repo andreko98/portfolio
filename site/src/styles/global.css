@@ -1,20 +1,19 @@
 /* Design tokens. Dark is the default look; light follows the OS preference. */
 :root {
-  color-scheme: dark light;
-  --color-bg: #0a0e14;
-  --color-surface: #111722;
-  --color-surface-2: #161e2b;
-  --color-text: #dbe2ec;
-  --color-muted: #8c98ab;
-  --color-border: #1f2836;
-  --color-border-strong: #2c3747;
-  --color-accent: #5fd4c0;
-  --color-accent-contrast: #04211c;
-  --color-accent-soft: rgb(95 212 192 / 0.12);
-  --color-grid-dot: rgb(140 152 171 / 0.16);
-  --color-code-key: #a5b4fc;
-  --color-code-string: #f2c48d;
-  --color-code-punct: #6b778a;
+  color-scheme: dark;
+  --color-bg: #060912;
+  --color-surface: #0b1120;
+  --color-surface-2: #111a2e;
+  --color-text: #e4eaf5;
+  --color-muted: #8f9bb3;
+  --color-border: #19233a;
+  --color-border-strong: #27324e;
+  --color-accent: #38bdf8;
+  --color-accent-2: #a78bfa;
+  --color-accent-contrast: #031421;
+  --color-accent-soft: rgb(56 189 248 / 0.1);
+  --color-grid-dot: rgb(143 155 179 / 0.14);
+  --gradient-accent: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono:
@@ -36,25 +35,6 @@
   --transition: 160ms ease;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --color-bg: #f7f9fb;
-    --color-surface: #ffffff;
-    --color-surface-2: #f0f3f7;
-    --color-text: #0f172a;
-    --color-muted: #4a5568;
-    --color-border: #e2e8f0;
-    --color-border-strong: #cbd5e1;
-    --color-accent: #0f766e;
-    --color-accent-contrast: #ffffff;
-    --color-accent-soft: rgb(15 118 110 / 0.08);
-    --color-grid-dot: rgb(74 85 104 / 0.14);
-    --color-code-key: #4338ca;
-    --color-code-string: #9a3412;
-    --color-code-punct: #94a3b8;
-  }
-}
-
 *,
 *::before,
 *::after {
@@ -70,18 +50,106 @@ html {
 body {
   margin: 0;
   background-color: var(--color-bg);
-  background-image: radial-gradient(
-    60rem 32rem at 85% -12%,
-    var(--color-accent-soft),
-    transparent 65%
-  );
-  background-repeat: no-repeat;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Fixed tech backdrop: blueprint grid + circuit traces + soft glows, faded toward the edges. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    url('/textures/circuit.svg'), linear-gradient(rgb(56 189 248 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(56 189 248 / 0.045) 1px, transparent 1px);
+  background-size:
+    320px 320px,
+    48px 48px,
+    48px 48px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 20%, #000 10%, transparent 75%);
+}
+
+body::after {
+  background:
+    radial-gradient(40rem 28rem at 90% -10%, rgb(56 189 248 / 0.14), transparent 70%),
+    radial-gradient(36rem 30rem at -10% 60%, rgb(167 139 250 / 0.09), transparent 70%);
+}
+
+html {
+  scrollbar-color: var(--color-border-strong) var(--color-bg);
+  scrollbar-width: thin;
+}
+
+/* Scroll-driven polish (native CSS, no JS): reading progress bar and reveal on enter. */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 30;
+      height: 2px;
+      background: var(--gradient-accent);
+      transform-origin: 0 50%;
+      /* Longhands on purpose: the CSS minifier would fold a timeline into the `animation`
+         shorthand, which browsers reject. */
+      animation-name: scroll-progress;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+
+    .reveal {
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Gradient text for key highlights. */
+.gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Component classes set `display`; keep the hidden attribute authoritative. */

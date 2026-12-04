@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import TechIcon from '../components/TechIcon.astro';
 import { homePath, projectsPath, type Locale } from '../i18n/routes';
 import { useTranslations } from '../i18n/ui';
 import { getProfile, getProjects } from '../lib/content';
@@ -12,7 +13,8 @@ interface Props {
 }
 
 const FEATURED_LIMIT = 3;
-const CODE_CARD_STACK_LIMIT = 4;
+/** Longer skill names don't read well in the moving tech strip. */
+const MARQUEE_ITEM_MAX_LENGTH = 16;
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -20,14 +22,12 @@ const profile = await getProfile(lang);
 const projects = await getProjects(lang);
 const featured = projects.filter((project) => project.data.featured).slice(0, FEATURED_LIMIT);
 
-const currentJob = profile.experience[0];
-const careerStartYear = Math.min(...profile.experience.map((job) => Number(job.start.slice(0, 4))));
-const codeCard = {
-  name: profile.name,
-  role: profile.headline,
-  stack: currentJob?.stack.slice(0, CODE_CARD_STACK_LIMIT) ?? [],
-  since: careerStartYear,
-};
+const marqueeItems = [
+  ...new Set([
+    ...profile.experience.flatMap((job) => job.stack),
+    ...profile.skills.flatMap((skill) => skill.items),
+  ]),
+].filter((item) => item.length <= MARQUEE_ITEM_MAX_LENGTH);
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -48,8 +48,14 @@ const personJsonLd = {
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__content">
-      <p class="eyebrow">{profile.headline}</p>
-      <h1 id="hero-title">{profile.name}</h1>
+      <p class="hero__prompt mono" aria-hidden="true">
+        <span class="hero__prompt-user">~/portfolio</span> $ whoami
+        <span class="hero__cursor"></span>
+      </p>
+      <h1 id="hero-title" class="gradient-text">
+        {profile.name}
+      </h1>
+      <p class="hero__role mono">&gt; {profile.headline}</p>
       <p class="hero__summary">{profile.summary}</p>
       {profile.location && (
         <p class="hero__location mono">
@@ -78,26 +84,38 @@ const personJsonLd = {
       </ul>
     </div>
 
-    <!-- Decorative summary of the profile, already available as text above. -->
-    <div class="code-card card" aria-hidden="true">
-      <div class="code-card__bar">
-        <span></span>
-        <span></span>
-        <span></span>
-        <p class="code-card__file mono">profile.ts</p>
-      </div>
-      <pre class="code-card__body"><code><span class="tok-key">const</span> developer = {"{"}
-  <span class="tok-prop">name</span>: <span class="tok-str">'{codeCard.name}'</span>,
-  <span class="tok-prop">role</span>: <span class="tok-str">'{codeCard.role}'</span>,
-  <span class="tok-prop">stack</span>: [{codeCard.stack.map((tech, index) => (
-  <Fragment><span class="tok-str">'{tech}'</span>{index < codeCard.stack.length - 1 && ', '}</Fragment>
-))}],
-  <span class="tok-prop">since</span>: <span class="tok-num">{codeCard.since}</span>,
-{"}"};</code></pre>
-    </div>
+    {profile.stats.length > 0 && (
+      <aside class="stats card" aria-labelledby="stats-title">
+        <p id="stats-title" class="stats__title mono">
+          <span class="stats__dot" aria-hidden="true"></span>
+          {t('home.stats')}
+        </p>
+        <dl class="stats__list">
+          {profile.stats.map((stat) => (
+            <div class="stats__item">
+              <dt>{stat.label}</dt>
+              <dd class="gradient-text">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    )}
   </section>
 
-  <section class="section" aria-labelledby="about">
+  <div class="marquee" role="region" aria-label={t('home.techStack')}>
+    <ul class="marquee__track">
+      {marqueeItems.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <ul class="marquee__track" aria-hidden="true">
+      {marqueeItems.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="reveal section" aria-labelledby="about">
     <SectionHeading id="about" index={1}>
       {t('home.about')}
     </SectionHeading>
@@ -108,13 +126,13 @@ const personJsonLd = {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="experience">
+  <section class="reveal section" aria-labelledby="experience">
     <SectionHeading id="experience" index={2}>
       {t('home.experience')}
     </SectionHeading>
     <ol class="timeline">
       {profile.experience.map((job) => (
-        <li class="timeline__item">
+        <li class="timeline__item reveal">
           <div class="timeline__header">
             <h3>{job.role}</h3>
             <p class="timeline__meta mono">
@@ -141,14 +159,17 @@ const personJsonLd = {
     </ol>
   </section>
 
-  <section class="section" aria-labelledby="skills">
+  <section class="reveal section" aria-labelledby="skills">
     <SectionHeading id="skills" index={3}>
       {t('home.skills')}
     </SectionHeading>
     <ul class="skills">
       {profile.skills.map((skill) => (
-        <li class="skills__group card">
-          <h3 class="skills__title mono">{skill.group}</h3>
+        <li class="skills__group card reveal">
+          <h3 class="skills__title mono">
+            {skill.icon && <TechIcon name={skill.icon} />}
+            {skill.group}
+          </h3>
           <ul class="tag-list">
             {skill.items.map((item) => (
               <li>{item}</li>
@@ -160,7 +181,7 @@ const personJsonLd = {
   </section>
 
   {featured.length > 0 && (
-    <section class="section" aria-labelledby="featured">
+    <section class="reveal section" aria-labelledby="featured">
       <SectionHeading id="featured" index={4}>
         {t('home.featured')}
       </SectionHeading>
@@ -177,7 +198,7 @@ const personJsonLd = {
     </section>
   )}
 
-  <section class="section" aria-labelledby="education">
+  <section class="reveal section" aria-labelledby="education">
     <SectionHeading id="education" index={featured.length > 0 ? 5 : 4}>
       {t('home.education')}
     </SectionHeading>
@@ -214,7 +235,7 @@ const personJsonLd = {
     </div>
   </section>
 
-  <section class="contact card" aria-labelledby="contact-title">
+  <section class="reveal contact card" aria-labelledby="contact-title">
     <h2 id="contact-title">{t('home.contactTitle')}</h2>
     <p>{t('home.contactText')}</p>
     <ul class="hero__links">
@@ -241,10 +262,10 @@ const personJsonLd = {
   .hero {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-5);
-    padding-block: var(--space-4) var(--space-3);
+    padding-block: var(--space-5) var(--space-3);
   }
 
   .hero::before {
@@ -261,13 +282,41 @@ const personJsonLd = {
 
   .hero h1 {
     margin: 0 0 var(--space-2);
-    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-size: clamp(2.75rem, 8vw, 5rem);
     font-weight: 750;
     letter-spacing: -0.035em;
   }
 
-  .hero .eyebrow {
+  .hero__prompt {
+    margin: 0 0 var(--space-2);
+    color: var(--color-muted);
     font-size: 0.9rem;
+  }
+
+  .hero__prompt-user {
+    color: var(--color-accent-2);
+  }
+
+  .hero__cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 0.3em;
+    vertical-align: text-bottom;
+    background: var(--color-accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .hero__role {
+    margin: 0 0 var(--space-3);
+    color: var(--color-accent);
+    font-size: 1.05rem;
   }
 
   .hero__summary {
@@ -295,62 +344,108 @@ const personJsonLd = {
     list-style: none;
   }
 
+  .stats {
+    padding: var(--space-3);
+    background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 30px 80px -40px rgb(56 189 248 / 0.35);
+  }
+
+  .stats__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 var(--space-2);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-transform: lowercase;
+  }
+
+  .stats__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+  }
+
+  .stats__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .stats__item {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px dashed var(--color-border-strong);
+  }
+
+  .stats__item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .stats__item dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .stats__item dt {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  /* Tech strip: two identical tracks scroll left forever; motion stops for reduced-motion users. */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    margin-top: var(--space-4);
+    padding-block: var(--space-2);
+    border-block: 1px solid var(--color-border);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .marquee__track {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0 var(--space-4) 0 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+  }
+
+  .marquee__track li::before {
+    content: '◆ ';
+    color: var(--color-accent);
+    font-size: 0.6rem;
+    vertical-align: 0.15em;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
   .hero__links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
     margin-top: var(--space-3);
-  }
-
-  /* Code card */
-  .code-card {
-    overflow: hidden;
-    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.55);
-  }
-
-  .code-card__bar {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.7rem 1rem;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-surface-2);
-  }
-
-  .code-card__bar span {
-    width: 0.65rem;
-    height: 0.65rem;
-    border-radius: 50%;
-    background: var(--color-border-strong);
-  }
-
-  .code-card__file {
-    margin: 0 0 0 0.6rem;
-    color: var(--color-muted);
-    font-size: 0.78rem;
-  }
-
-  .code-card__body {
-    margin: 0;
-    padding: 1.25rem 1.25rem 1.5rem;
-    overflow-x: auto;
-    color: var(--color-text);
-    font-family: var(--font-mono);
-    font-size: 0.86rem;
-    line-height: 1.8;
-  }
-
-  .tok-key {
-    color: var(--color-code-key);
-  }
-
-  .tok-prop {
-    color: var(--color-accent);
-  }
-
-  .tok-str,
-  .tok-num {
-    color: var(--color-code-string);
   }
 
   /* About */
@@ -373,12 +468,13 @@ const personJsonLd = {
   .timeline__item {
     position: relative;
     padding: 0 0 var(--space-4) var(--space-4);
-    border-left: 1px solid var(--color-border-strong);
+    border-left: 1px solid transparent;
+    border-image: linear-gradient(var(--color-accent), var(--color-accent-2), transparent) 1;
   }
 
   .timeline__item:last-child {
     padding-bottom: 0;
-    border-left-color: transparent;
+    border-image: none;
   }
 
   .timeline__item::before {
@@ -391,6 +487,7 @@ const personJsonLd = {
     border: 2px solid var(--color-accent);
     border-radius: 50%;
     background: var(--color-bg);
+    box-shadow: 0 0 12px var(--color-accent);
   }
 
   .timeline__header h3 {
@@ -436,14 +533,22 @@ const personJsonLd = {
 
   .skills__group {
     padding: var(--space-3);
-    transition: border-color var(--transition);
+    transition:
+      border-color var(--transition),
+      box-shadow var(--transition);
   }
 
   .skills__group:hover {
-    border-color: var(--color-border-strong);
+    border-color: var(--color-accent);
+    box-shadow:
+      0 0 0 1px var(--color-accent-soft),
+      0 20px 50px -30px rgb(56 189 248 / 0.45);
   }
 
   .skills__title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin: 0 0 var(--space-2);
     color: var(--color-accent);
     font-size: 0.85rem;
@@ -539,11 +644,6 @@ const personJsonLd = {
   }
 
   @media (max-width: 36rem) {
-    /* Decorative only; the same data is in the hero text. */
-    .code-card {
-      display: none;
-    }
-
     .timeline__item {
       padding-left: var(--space-3);
     }

@@ -11,6 +11,8 @@ const pt = {
   'nav.switchLanguage': 'EN',
   'nav.switchLanguageLabel': 'Read this page in English',
   'home.featured': 'Projetos em destaque',
+  'home.stats': 'Em números',
+  'home.techStack': 'Tecnologias com que trabalho',
   'home.contactTitle': 'Vamos conversar',
   'home.contactText':
     'A melhor forma de falar comigo é pelo LinkedIn. No GitHub você encontra o código dos meus projetos.',
@@ -58,6 +60,8 @@ const en: Record<UiKey, string> = {
   'nav.switchLanguage': 'PT',
   'nav.switchLanguageLabel': 'Ler esta página em português',
   'home.featured': 'Featured projects',
+  'home.stats': 'By the numbers',
+  'home.techStack': 'Technologies I work with',
   'home.contactTitle': "Let's talk",
   'home.contactText':
     'The best way to reach me is on LinkedIn. On GitHub you will find the code of my projects.',

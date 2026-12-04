@@ -28,6 +28,17 @@ const projects = defineCollection({
 });
 
 /** Professional profile, one YAML file per language: `profile/<locale>.yaml`. */
+export const SKILL_ICONS = [
+  'server',
+  'layout',
+  'database',
+  'terminal',
+  'layers',
+  'pen',
+  'check',
+] as const;
+export type SkillIcon = (typeof SKILL_ICONS)[number];
+
 const profile = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/profile' }),
   schema: z.object({
@@ -62,7 +73,18 @@ const profile = defineCollection({
         end: yearMonth.optional(),
       }),
     ),
-    skills: z.array(z.object({ group: z.string().min(1), items: z.array(z.string()).min(1) })),
+    /** Short headline numbers shown in the hero, taken from real achievements. */
+    stats: z
+      .array(z.object({ value: z.string().min(1).max(12), label: z.string().min(1).max(80) }))
+      .max(4)
+      .default([]),
+    skills: z.array(
+      z.object({
+        group: z.string().min(1),
+        icon: z.enum(SKILL_ICONS).optional(),
+        items: z.array(z.string()).min(1),
+      }),
+    ),
     languages: z.array(z.object({ name: z.string().min(1), level: z.string().min(1) })),
   }),
 });

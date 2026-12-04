@@ -65,8 +65,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#060912" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
@@ -77,6 +76,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
     {jsonLdHtml && <script is:inline type="application/ld+json" set:html={jsonLdHtml} />}
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">
       {t('site.skipToContent')}
     </a>
@@ -94,6 +94,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
               <li class:list={{ 'site-nav__anchor': item.anchor }}>
                 <a
                   href={item.href}
+                  data-section={item.anchor ? item.href.split('#')[1] : undefined}
                   aria-current={!item.anchor && isCurrent(item.href) ? 'page' : undefined}
                 >
                   {item.label}
@@ -129,6 +130,28 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
   </body>
 </html>
 
+<script>
+  // Highlights the menu entry of the home section currently on screen.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-section]');
+  const sections = [...links]
+    .map((link) => document.getElementById(link.dataset.section ?? '')?.closest('section'))
+    .filter((section): section is HTMLElement => Boolean(section));
+
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.getAttribute('aria-labelledby');
+          for (const link of links) link.classList.toggle('is-active', link.dataset.section === id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    for (const section of sections) observer.observe(section);
+  }
+</script>
+
 <style>
   .skip-link {
     position: absolute;
@@ -147,6 +170,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
 
   .site-header {
     position: sticky;
+    transition: box-shadow var(--transition);
     top: 0;
     z-index: 10;
     border-bottom: 1px solid var(--color-border);
@@ -207,6 +231,10 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
   .site-nav a:hover,
   .site-nav a[aria-current='page'] {
     color: var(--color-text);
+  }
+
+  .site-nav a.is-active {
+    color: var(--color-accent);
   }
 
   .site-nav a[aria-current='page'] {

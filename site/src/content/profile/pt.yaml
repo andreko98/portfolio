@@ -67,10 +67,19 @@ education:
   - institution: Faculdade Digital Descomplica
     course: Bacharelado em Ciência da Computação
     start: 2023-01
+stats:
+  - value: 6+
+    label: anos de experiência em desenvolvimento
+  - value: '-90%'
+    label: no tempo de processamento em cenários otimizados
+  - value: 3 min → 5 s
+    label: na geração de um relatório crítico
 skills:
   - group: Back-end
+    icon: server
     items: [C#, .NET, ASP.NET Core, Desenvolvimento de APIs REST, Entity Framework, POO]
   - group: Front-end
+    icon: layout
     items:
       [
         Angular,
@@ -83,6 +92,7 @@ skills:
         Desenvolvimento White-Label,
       ]
   - group: Bancos de dados
+    icon: database
     items:
       [
         SQL Server,
@@ -92,8 +102,10 @@ skills:
         Migrações de Banco de Dados,
       ]
   - group: DevOps e ferramentas
+    icon: terminal
     items: [Git, Azure DevOps, Visual Studio, Visual Studio Code]
   - group: Arquitetura e engenharia
+    icon: layers
     items:
       [
         Arquitetura de Software,
@@ -105,8 +117,10 @@ skills:
         Troubleshooting e Depuração,
       ]
   - group: UI/UX e produto
+    icon: pen
     items: [Figma, Wireframes, Prototipação, UX/UI]
   - group: Entrega
+    icon: check
     items: [Metodologias Ágeis, Scrum, Testes de Software, Mentalidade orientada a testes]
 languages:
   - name: Português

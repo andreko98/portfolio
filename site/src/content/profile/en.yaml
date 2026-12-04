@@ -69,10 +69,19 @@ education:
   - institution: Faculdade Digital Descomplica
     course: Bachelor's in Computer Science
     start: 2023-01
+stats:
+  - value: 6+
+    label: years of software development experience
+  - value: '-90%'
+    label: processing time in optimized scenarios
+  - value: 3 min → 5 s
+    label: generation time of a critical report
 skills:
   - group: Backend Development
+    icon: server
     items: [C#, .NET, ASP.NET Core, REST API Development, Entity Framework, OOP]
   - group: Frontend Development
+    icon: layout
     items:
       [
         Angular,
@@ -85,10 +94,13 @@ skills:
         White-Label Development,
       ]
   - group: Databases
+    icon: database
     items: [SQL Server, MongoDB, Database Modeling, Query Optimization, Database Migrations]
   - group: DevOps & Tools
+    icon: terminal
     items: [Git, Azure DevOps, Visual Studio, Visual Studio Code]
   - group: Architecture & Engineering
+    icon: layers
     items:
       [
         Software Architecture,
@@ -100,8 +112,10 @@ skills:
         Troubleshooting & Debugging,
       ]
   - group: UI/UX & Product
+    icon: pen
     items: [Figma, Wireframing, Prototyping, UX/UI]
   - group: Delivery
+    icon: check
     items: [Agile Methodologies, Scrum, Software Testing, Test-Driven Mindset]
 languages:
   - name: Portuguese
