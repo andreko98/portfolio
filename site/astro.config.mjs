@@ -3,8 +3,9 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
 
+const DEFAULT_SITE_URL = 'https://andrekosch.pages.dev';
 const DEFAULT_DEMOS_URL = 'https://andrekosch-demos.pages.dev';
-const { PUBLIC_DEMOS_URL = DEFAULT_DEMOS_URL } = loadEnv(
+const { SITE_URL = DEFAULT_SITE_URL, PUBLIC_DEMOS_URL = DEFAULT_DEMOS_URL } = loadEnv(
   process.env.NODE_ENV ?? 'production',
   process.cwd(),
   '',
@@ -12,7 +13,7 @@ const { PUBLIC_DEMOS_URL = DEFAULT_DEMOS_URL } = loadEnv(
 const demosOrigin = new URL(PUBLIC_DEMOS_URL).origin;
 
 export default defineConfig({
-  site: 'https://andrekosch.pages.dev',
+  site: SITE_URL,
   trailingSlash: 'always',
   // Shiki uses inline styles that the CSP below blocks. Switch to Prism if code blocks are needed.
   markdown: { syntaxHighlight: false },

@@ -42,15 +42,16 @@ npx wrangler pages dev demos/public --port 8788   # demos (outro terminal)
 - Projetos: `site/src/content/projects/{pt,en}/<slug>.md` (schema em `site/src/content.config.ts`)
 - Textos de interface: `site/src/i18n/ui.ts`
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers com static assets)
 
-Dois projetos Pages conectados a este repositório, ambos com _root directory_ na raiz do repo
-(o `package-lock.json` do monorepo fica lá):
+Dois Workers conectados a este repositório (Workers & Pages → Create → Import a repository),
+ambos com _root directory_ na raiz do repo (o `package-lock.json` do monorepo fica lá). A pasta
+publicada vem de `site/wrangler.jsonc` e `demos/wrangler.jsonc`.
 
-| Projeto            | Build command   | Output directory | Variáveis de ambiente                                                    | Watch paths (include)                         |
-| ------------------ | --------------- | ---------------- | ------------------------------------------------------------------------ | --------------------------------------------- |
-| `andrekosch`       | `npm run build` | `site/dist`      | `NODE_VERSION=22`, `PUBLIC_DEMOS_URL=https://andrekosch-demos.pages.dev` | `site/*`, `package.json`, `package-lock.json` |
-| `andrekosch-demos` | _(vazio)_       | `demos/public`   | `SKIP_DEPENDENCY_INSTALL=1`                                              | `demos/*`                                     |
+| Worker             | Build command   | Deploy command                                      | Variáveis de build                                    |
+| ------------------ | --------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| `andrekosch`       | `npm run build` | `npx wrangler deploy --config site/wrangler.jsonc`  | `NODE_VERSION=22`, `SITE_URL=…`, `PUBLIC_DEMOS_URL=…` |
+| `andrekosch-demos` | _(vazio)_       | `npx wrangler deploy --config demos/wrangler.jsonc` | `SKIP_DEPENDENCY_INSTALL=1`                           |
 
-Se o Cloudflare atribuir outro subdomínio (nome já em uso), atualize `site` em
-`site/astro.config.mjs`, `PUBLIC_DEMOS_URL` e o `frame-ancestors` de `demos/public/_headers`.
+O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc`. Ao trocar de domínio,
+atualize `SITE_URL`, `PUBLIC_DEMOS_URL` e o `frame-ancestors` de `demos/public/_headers`.

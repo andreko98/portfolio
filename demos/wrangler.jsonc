@@ -1,0 +1,10 @@
+// Worker que serve as demos em origem separada do portfólio.
+{
+  "name": "andrekosch-demos",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+  },
+}

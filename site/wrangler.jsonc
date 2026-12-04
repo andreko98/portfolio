@@ -1,0 +1,10 @@
+// Worker que serve o portfólio estático (Cloudflare Workers + static assets).
+{
+  "name": "andrekosch",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}
