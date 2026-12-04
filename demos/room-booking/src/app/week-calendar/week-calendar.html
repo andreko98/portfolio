@@ -1,0 +1,73 @@
+<div class="week-calendar">
+  <div class="day-selector" role="group" [attr.aria-label]="i18n.t('week.daySelector')">
+    @for (day of days(); track day.getTime(); let i = $index) {
+    <button
+      type="button"
+      class="day-tab"
+      [class.today]="isToday(day)"
+      [attr.aria-pressed]="selectedDay() === i"
+      [attr.aria-label]="i18n.formatDate(day)"
+      (click)="selectedDay.set(i)"
+    >
+      {{ i18n.formatDayTab(day) }}
+    </button>
+    }
+  </div>
+
+  <div class="scroll" #grid>
+    <!-- Every item has an explicit row/column, so booking blocks can span the slots they cover. -->
+    <div class="grid" [style.--slot-px.px]="slotPx" [style.--slots]="slots.length">
+      <div class="corner" [style.grid-area]="'1 / 1'"></div>
+      @for (day of days(); track day.getTime(); let i = $index) {
+      <div
+        class="day-head"
+        [class.today]="isToday(day)"
+        [class.day-selected]="selectedDay() === i"
+        [attr.data-day]="i"
+        [style.grid-area]="'1 / ' + (i + 2)"
+      >
+        <span class="day-name">{{ i18n.formatDateShort(day) }}</span>
+        @if (isToday(day)) {
+        <span class="today-dot" aria-hidden="true">●</span>
+        <span class="visually-hidden">{{ i18n.t('week.today') }}</span>
+        }
+      </div>
+      } @for (slot of slots; track slot; let s = $index) {
+      <div class="time-label" [style.grid-area]="s + 2 + ' / 1'">{{ formatHM(slot) }}</div>
+      @for (day of days(); track day.getTime(); let i = $index) {
+      <div
+        class="slot-cell"
+        [class.day-selected]="selectedDay() === i"
+        [class.hour-start]="slot % 60 === 0"
+        [attr.data-day]="i"
+        [style.grid-area]="s + 2 + ' / ' + (i + 2)"
+      >
+        <button
+          type="button"
+          class="slot-btn"
+          [attr.aria-label]="slotAria(day, slot)"
+          [disabled]="isPastSlot(day, slot)"
+          (click)="pickSlot(day, slot)"
+        ></button>
+      </div>
+      } } @for (day of days(); track day.getTime(); let i = $index) { @for (booking of
+      bookingsForDay(day); track booking.id) {
+      <button
+        type="button"
+        class="booking-block"
+        [class.day-selected]="selectedDay() === i"
+        [class.past]="isPastBooking(booking)"
+        [attr.data-day]="i"
+        [style.grid-row]="blockRows(booking)"
+        [style.grid-column]="i + 2"
+        [style.--accent]="accent()"
+        [attr.aria-label]="bookingAria(booking)"
+        (click)="openBooking(booking)"
+      >
+        <span class="booking-title">{{ booking.title }}</span>
+        <span class="booking-time">{{ time(booking.start) }}–{{ time(booking.end) }}</span>
+      </button>
+      } }
+    </div>
+  </div>
+</div>

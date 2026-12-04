@@ -1,0 +1,71 @@
+<section class="booking-form" aria-labelledby="formTitle">
+  <h2 id="formTitle">{{ i18n.t('form.title') }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit($event)" novalidate>
+    <div class="field">
+      <label for="roomId">{{ i18n.t('form.room') }}</label>
+      <select id="roomId" formControlName="roomId">
+        @for (room of rooms; track room.id) {
+        <option [value]="room.id">{{ i18n.t(room.nameKey) }}</option>
+        }
+      </select>
+      <small class="hint">{{ i18n.t('form.capacity', { n: capacity() }) }}</small>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="date">{{ i18n.t('form.date') }}</label>
+        <input id="date" type="date" formControlName="date" />
+      </div>
+      <div class="field">
+        <label for="start">{{ i18n.t('form.start') }}</label>
+        <input id="start" type="time" formControlName="start" step="1800" />
+      </div>
+      <div class="field">
+        <label for="end">{{ i18n.t('form.end') }}</label>
+        <input id="end" type="time" formControlName="end" step="1800" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="title">{{ i18n.t('form.titleField') }}</label>
+      <input id="title" type="text" formControlName="title" maxlength="80" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="owner">{{ i18n.t('form.owner') }}</label>
+        <input id="owner" type="text" formControlName="owner" maxlength="60" />
+      </div>
+      <div class="field">
+        <label for="participants">{{ i18n.t('form.participants') }}</label>
+        <input
+          id="participants"
+          type="number"
+          formControlName="participants"
+          min="1"
+          [max]="capacity()"
+        />
+      </div>
+    </div>
+
+    <p class="live" role="status" aria-live="polite">
+      @if (liveOk()) {
+      <span class="ok">{{ i18n.t('form.live.ok') }}</span>
+      }
+    </p>
+
+    @if (showErrors() && errors().length > 0) {
+    <ul class="errors" role="alert">
+      @for (message of errors(); track message) {
+      <li>{{ message }}</li>
+      }
+    </ul>
+    }
+
+    <div class="form-actions">
+      <button type="submit" class="btn primary">{{ i18n.t('form.submit') }}</button>
+      <button type="button" class="btn" (click)="onCancel()">{{ i18n.t('form.cancel') }}</button>
+    </div>
+  </form>
+</section>

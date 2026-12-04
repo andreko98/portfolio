@@ -1,0 +1,75 @@
+<div class="app">
+  <a class="skip-link" href="#main">{{ i18n.t('nav.week') }}</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <h1>{{ i18n.t('app.title') }}</h1>
+      <p class="subtitle">
+        {{ i18n.t('app.subtitle') }} · <span class="local-time">{{ i18n.t('time.local') }}</span>
+      </p>
+    </div>
+    <nav class="nav" [attr.aria-label]="i18n.t('app.title')">
+      <a
+        routerLink="/"
+        class="nav-link"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >{{ i18n.t('nav.week') }}</a
+      >
+      <a routerLink="/nova" class="nav-link" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >{{ i18n.t('nav.new') }}</a
+      >
+      <a
+        routerLink="/reservas"
+        class="nav-link"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >{{ i18n.t('nav.mine') }}</a
+      >
+      <a
+        routerLink="/relatorio"
+        class="nav-link"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >{{ i18n.t('nav.report') }}</a
+      >
+      <button type="button" class="restore" (click)="openRestore()">
+        <span aria-hidden="true">↺</span> {{ i18n.t('nav.restore') }}
+      </button>
+    </nav>
+  </header>
+
+  @if (store.weekendNotice(store.now())) {
+  <p class="notice" role="status">{{ i18n.t('weekend.notice') }}</p>
+  } @if (store.storageBlocked()) {
+  <p class="notice storage" role="status" aria-live="polite">{{ i18n.t('notice.storage') }}</p>
+  }
+
+  <main id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <div class="toast-region" aria-live="polite" role="status">
+    @for (item of toast.toasts(); track item.id) {
+    <div class="toast">
+      <span>{{ item.message }}</span>
+      @if (item.undoLabel) {
+      <button type="button" class="toast-undo" (click)="toast.undo(item.id)">
+        {{ item.undoLabel }}
+      </button>
+      }
+    </div>
+    }
+  </div>
+
+  <app-dialog [open]="restoreOpen()" [title]="i18n.t('restore.title')" (closed)="closeRestore()">
+    <p>{{ i18n.t('restore.confirm') }}</p>
+    <div dialogActions>
+      <button type="button" class="btn" (click)="closeRestore()">{{ i18n.t('restore.no') }}</button>
+      <button type="button" class="btn primary" (click)="confirmRestore()">
+        {{ i18n.t('restore.yes') }}
+      </button>
+    </div>
+  </app-dialog>
+</div>

@@ -1,0 +1,73 @@
+<section class="booking-list" aria-labelledby="mineTitle">
+  <h2 id="mineTitle">{{ i18n.t('mine.title') }}</h2>
+
+  <div class="filters">
+    <label class="filter">
+      <span>{{ i18n.t('mine.searchLabel') }}</span>
+      <input
+        type="search"
+        [value]="search()"
+        [placeholder]="i18n.t('mine.search')"
+        [attr.aria-label]="i18n.t('mine.searchLabel')"
+        (input)="setSearch($any($event.target).value)"
+      />
+    </label>
+    <label class="filter">
+      <span>{{ i18n.t('mine.filterRoom') }}</span>
+      <select
+        [value]="roomFilter()"
+        (change)="setRoom($any($event.target).value)"
+        [attr.aria-label]="i18n.t('mine.filterRoom')"
+      >
+        <option value="all">{{ i18n.t('mine.allRooms') }}</option>
+        @for (room of rooms; track room.id) {
+        <option [value]="room.id">{{ i18n.t(room.nameKey) }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (filtered().length === 0) {
+  <p class="empty">{{ i18n.t('mine.empty') }}</p>
+  } @else {
+  <ul class="list">
+    @for (booking of filtered(); track booking.id) {
+    <li class="item" [style.--accent]="accent(booking.roomId)">
+      <div class="item-main">
+        <span class="item-title">{{ booking.title }}</span>
+        <span class="item-when num">{{ formatStart(booking) }}–{{ formatEnd(booking) }}</span>
+        <span class="item-room">{{ roomName(booking.roomId) }}</span>
+        <span class="item-owner">{{ i18n.t('mine.owner') }}: {{ booking.owner }}</span>
+        <span class="item-participants"
+          >{{ i18n.t('mine.participants') }}: {{ booking.participants }}</span
+        >
+      </div>
+      @if (canCancelBooking(booking)) {
+      <button type="button" class="btn cancel" (click)="requestCancel(booking, $event)">
+        {{ i18n.t('mine.cancel') }}
+      </button>
+      }
+    </li>
+    }
+  </ul>
+  }
+
+  <app-dialog
+    [open]="cancelTarget() !== null"
+    [title]="i18n.t('mine.cancelTitle')"
+    (closed)="closeDialog()"
+  >
+    @if (cancelTarget(); as booking) {
+    <p>{{ i18n.t('mine.cancelConfirm', { title: booking.title }) }}</p>
+    <p class="num">{{ formatStart(booking) }} · {{ roomName(booking.roomId) }}</p>
+    }
+    <div dialogActions>
+      <button type="button" class="btn" (click)="closeDialog()">
+        {{ i18n.t('mine.cancelNo') }}
+      </button>
+      <button type="button" class="btn danger" (click)="confirmCancel()">
+        {{ i18n.t('mine.cancelYes') }}
+      </button>
+    </div>
+  </app-dialog>
+</section>

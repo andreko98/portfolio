@@ -61,7 +61,9 @@ const displayUrl = `${new URL(src).host}${demoPath}`;
       iframe.title = demo.dataset.title ?? '';
       iframe.className = 'demo__frame';
       // Cross-origin demo: allow-same-origin is safe here and lets the demo use its own storage.
-      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      // allow-forms lets demos handle <form> submit events; their CSP still blocks posting anywhere.
+      // No allow-modals: demos must use in-page dialogs instead of alert()/confirm().
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
       iframe.allow = 'fullscreen';
       stage.replaceChildren(iframe);
       iframe.focus();

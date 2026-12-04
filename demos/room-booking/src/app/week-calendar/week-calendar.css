@@ -1,0 +1,191 @@
+.week-calendar {
+  width: 100%;
+  min-width: 0;
+}
+
+.day-selector {
+  display: none;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.day-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 2px;
+  text-transform: capitalize;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.day-tab.today {
+  border-color: var(--cyan);
+}
+
+.day-tab[aria-pressed='true'] {
+  background: var(--cyan);
+  color: var(--on-cyan);
+  border-color: var(--cyan);
+}
+
+.scroll {
+  position: relative;
+  overflow: auto;
+  max-height: min(70vh, 640px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 56px repeat(5, minmax(110px, 1fr));
+  grid-template-rows: auto repeat(var(--slots), var(--slot-px));
+}
+
+.corner,
+.day-head {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.day-head {
+  padding: 8px 4px;
+  border-left: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.day-head.today {
+  color: var(--cyan);
+}
+
+.today-dot {
+  margin-left: 4px;
+  font-size: 0.6rem;
+  vertical-align: 0.15em;
+}
+
+.time-label {
+  padding: 2px 8px 0 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  transform: translateY(-0.55em);
+}
+
+.slot-cell {
+  border-left: 1px solid var(--border);
+  border-top: 1px dashed rgb(25 35 58 / 0.6);
+}
+
+.slot-cell.hour-start {
+  border-top: 1px solid var(--border);
+}
+
+.slot-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slot-btn:disabled {
+  background: rgb(255 255 255 / 0.025);
+  cursor: not-allowed;
+}
+
+.slot-btn:not(:disabled):hover {
+  background: rgb(56 189 248 / 0.12);
+}
+
+.slot-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+
+.booking-block {
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  margin: 2px 3px;
+  padding: 3px 7px;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.booking-block:hover {
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+}
+
+.booking-block.past {
+  opacity: 0.55;
+}
+
+.booking-title {
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.booking-time {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.booking-block:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+/* Phone: one day at a time, chosen in the day selector. */
+@media (max-width: 480px) {
+  .day-selector {
+    display: flex;
+  }
+
+  .grid {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  [data-day]:not(.day-selected) {
+    display: none;
+  }
+
+  .day-head[data-day],
+  .slot-cell[data-day],
+  .booking-block[data-day] {
+    grid-column: 2 !important;
+  }
+
+  .day-head[data-day] {
+    grid-row: 1 !important;
+  }
+}

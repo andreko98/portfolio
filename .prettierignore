@@ -5,3 +5,5 @@ dist/
 package-lock.json
 site/public/favicon.ico
 demos/public/vendor/
+demos/public/room-booking/
+.angular/

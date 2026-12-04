@@ -20,9 +20,17 @@ storage do portfólio, e vice-versa.
 
 - [ ] Funciona em desktop e mobile (teclado, mouse e toque), dentro e fora do iframe.
 - [ ] Sem dependências ou requisições externas desnecessárias; peso razoável (ideal < 1 MB).
+- [ ] Sem `alert()`/`confirm()`/`prompt()`: o iframe não libera `allow-modals`; use diálogos na página.
 - [ ] Acesso a `localStorage`/IndexedDB envolto em `try/catch` (pode estar bloqueado em iframe).
 - [ ] Respeita `prefers-reduced-motion`; textos com contraste AA.
 - [ ] Licenças de assets e dependências compatíveis com publicação.
+
+## Projetos com build (Angular)
+
+O código-fonte fica em `demos/<slug>/` (workspace npm da raiz) e o build gera
+`demos/public/<slug>/`, que não é versionado. `npm run build:demos` na raiz compila tudo; o Worker
+`andrekosch-demos` roda esse comando a cada deploy. Para servir localmente, rode o build antes do
+`wrangler dev`.
 
 ## Bibliotecas de terceiros
 

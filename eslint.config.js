@@ -11,6 +11,8 @@ export default tseslint.config(
       '**/node_modules/',
       '**/.wrangler/',
       'demos/public/vendor/',
+      'demos/public/room-booking/',
+      '**/.angular/',
     ],
   },
   js.configs.recommended,

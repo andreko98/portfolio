@@ -1,0 +1,71 @@
+<section class="occupancy" aria-labelledby="reportTitle">
+  <h2 id="reportTitle">{{ i18n.t('report.title') }}</h2>
+
+  <div class="week-nav">
+    <button
+      type="button"
+      class="btn"
+      (click)="prevWeek()"
+      [attr.aria-label]="i18n.t('report.prev')"
+    >
+      ‹ {{ i18n.t('report.prev') }}
+    </button>
+    <span class="week-label num">{{ i18n.formatDate(weekStart()) }}</span>
+    <button
+      type="button"
+      class="btn"
+      (click)="nextWeek()"
+      [attr.aria-label]="i18n.t('report.next')"
+    >
+      {{ i18n.t('report.next') }} ›
+    </button>
+  </div>
+
+  @if (isEmpty()) {
+  <p class="empty">{{ i18n.t('report.empty') }}</p>
+  }
+
+  <div class="report-grid">
+    @for (room of report().rooms; track room.roomId) {
+    <article class="room-row" [style.--accent]="accent(room.roomId)">
+      <div class="room-head">
+        <span class="room-name">{{ roomName(room.roomId) }}</span>
+        <span class="pct num">{{ i18n.formatPercent(room.percent) }}</span>
+      </div>
+      <div
+        class="bar"
+        role="img"
+        [attr.aria-label]="roomName(room.roomId) + ' ' + i18n.formatPercent(room.percent)"
+      >
+        <div class="bar-fill" [style.width.%]="room.percent"></div>
+      </div>
+      <div class="room-meta">
+        <span
+          >{{ i18n.t('report.percent') }}:
+          <span class="num">{{ i18n.formatPercent(room.percent) }}</span></span
+        >
+        <span
+          >{{ i18n.t('report.hours') }}:
+          <span class="num">{{ i18n.formatNumber(room.hours) }}</span> {{ i18n.t('report.ofWeek', {
+          n: businessHours }) }}</span
+        >
+      </div>
+    </article>
+    }
+  </div>
+
+  <dl class="totals">
+    <div>
+      <dt>{{ i18n.t('report.totalHours') }}</dt>
+      <dd class="num">{{ i18n.formatNumber(report().totalHours) }}</dd>
+    </div>
+    <div>
+      <dt>{{ i18n.t('report.busiestDay') }}</dt>
+      <dd>{{ busiestDayLabel() }}</dd>
+    </div>
+    <div>
+      <dt>{{ i18n.t('report.peak') }}</dt>
+      <dd class="num">{{ peakLabel() }}</dd>
+    </div>
+  </dl>
+</section>
