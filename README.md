@@ -3,10 +3,10 @@
 Site pessoal bilíngue (PT/EN) com informações profissionais e uma vitrine de mini-projetos
 (jogos, dashboards, sistemas) que rodam direto no navegador, sem login e sem custo de hospedagem.
 
-| Pasta    | O que é                                                   | Publicado em                         |
-| -------- | --------------------------------------------------------- | ------------------------------------ |
-| `site/`  | Portfólio em [Astro](https://astro.build), 100% estático  | `https://andrekosch.pages.dev`       |
-| `demos/` | Mini-projetos estáticos, embutidos no site via `<iframe>` | `https://andrekosch-demos.pages.dev` |
+| Pasta    | O que é                                                   | Publicado em                                        |
+| -------- | --------------------------------------------------------- | --------------------------------------------------- |
+| `site/`  | Portfólio em [Astro](https://astro.build), 100% estático  | `https://andrekosch.andrekosch98.workers.dev`       |
+| `demos/` | Mini-projetos estáticos, embutidos no site via `<iframe>` | `https://andrekosch-demos.andrekosch98.workers.dev` |
 
 As demos ficam em outra origem de propósito: isoladas do portfólio, mas com acesso ao próprio
 `localStorage`. Veja [`demos/README.md`](demos/README.md) para adicionar um projeto.

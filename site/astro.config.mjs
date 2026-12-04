@@ -3,8 +3,8 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
 
-const DEFAULT_SITE_URL = 'https://andrekosch.pages.dev';
-const DEFAULT_DEMOS_URL = 'https://andrekosch-demos.pages.dev';
+const DEFAULT_SITE_URL = 'https://andrekosch.andrekosch98.workers.dev';
+const DEFAULT_DEMOS_URL = 'https://andrekosch-demos.andrekosch98.workers.dev';
 const { SITE_URL = DEFAULT_SITE_URL, PUBLIC_DEMOS_URL = DEFAULT_DEMOS_URL } = loadEnv(
   process.env.NODE_ENV ?? 'production',
   process.cwd(),

@@ -1,7 +1,7 @@
-# Demos rodam em origem separada e só podem ser embutidas pelo portfólio
-# (produção, previews *.andrekosch.pages.dev e dev local).
+# Demos rodam em origem separada e só podem ser embutidas pelo portfólio: produção,
+# versões de preview dos Workers desta conta (*.andrekosch98.workers.dev) e dev local.
 /*
-  Content-Security-Policy: frame-ancestors 'self' https://andrekosch.pages.dev https://*.andrekosch.pages.dev http://localhost:4321
+  Content-Security-Policy: frame-ancestors 'self' https://andrekosch.andrekosch98.workers.dev https://*.andrekosch98.workers.dev http://localhost:4321
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()

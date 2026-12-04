@@ -1,6 +1,6 @@
 # Demos
 
-Mini-projetos publicados numa origem separada (`andrekosch-demos.pages.dev`) e embutidos no
+Mini-projetos publicados numa origem separada (`andrekosch-demos.andrekosch98.workers.dev`) e embutidos no
 portfólio por `<iframe sandbox>`. Por estarem em outro site, não têm acesso a cookies nem ao
 storage do portfólio, e vice-versa.
 
