@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.bcb.gov.br; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Painel Econômico do Brasil</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="header-text">
+        <h1 id="pageTitle" data-i18n="title">Painel Econômico do Brasil</h1>
+        <p id="pageSubtitle" class="subtitle" data-i18n="subtitle">
+          Indicadores macroeconômicos oficiais do Brasil em tempo quase real.
+        </p>
+      </div>
+
+      <div class="header-controls">
+        <div class="period-group" role="group" aria-labelledby="periodLabel" id="periodGroup">
+          <span id="periodLabel" class="period-label" data-i18n="periodLabel">Período</span>
+          <button
+            type="button"
+            class="period-btn"
+            data-period="1A"
+            data-i18n="period1"
+            aria-pressed="false"
+          >
+            1A
+          </button>
+          <button
+            type="button"
+            class="period-btn"
+            data-period="2A"
+            data-i18n="period2"
+            aria-pressed="true"
+          >
+            2A
+          </button>
+          <button
+            type="button"
+            class="period-btn"
+            data-period="5A"
+            data-i18n="period5"
+            aria-pressed="false"
+          >
+            5A
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="kpis" aria-labelledby="kpisTitle">
+        <h2 id="kpisTitle" class="visually-hidden" data-i18n="kpisTitle">Indicadores-chave</h2>
+        <div id="kpisGrid" class="kpis-grid"></div>
+      </section>
+
+      <section class="charts" aria-labelledby="chartsTitle">
+        <h2 id="chartsTitle" class="visually-hidden" data-i18n="chartsTitle">Gráficos</h2>
+
+        <div class="charts-grid">
+          <article class="card chart-card" id="cardChartSelicIpca">
+            <h3 data-i18n="chartSelicIpcaTitle">Selic × IPCA 12m</h3>
+            <p class="card-subtitle" data-i18n="chartSelicIpcaSubtitle">
+              Juros básicos vs. inflação acumulada em 12 meses.
+            </p>
+            <div class="canvas-wrap" id="wrapChartSelicIpca">
+              <canvas
+                id="chartSelicIpca"
+                role="img"
+                aria-label="Gráfico Selic versus IPCA 12m"
+              ></canvas>
+            </div>
+            <details class="data-details">
+              <summary data-i18n="viewData">Ver dados</summary>
+              <div class="table-wrap" id="tableChartSelicIpca"></div>
+            </details>
+          </article>
+
+          <article class="card chart-card" id="cardChartCurrencies">
+            <h3 data-i18n="chartCurrenciesTitle">Dólar e Euro</h3>
+            <p class="card-subtitle" data-i18n="chartCurrenciesSubtitle">
+              Cotação de venda (R$) por dia útil.
+            </p>
+            <div class="canvas-wrap" id="wrapChartCurrencies">
+              <canvas id="chartCurrencies" role="img" aria-label="Gráfico Dólar e Euro"></canvas>
+            </div>
+            <details class="data-details">
+              <summary data-i18n="viewData">Ver dados</summary>
+              <div class="table-wrap" id="tableChartCurrencies"></div>
+            </details>
+          </article>
+
+          <article class="card chart-card" id="cardChartIpcaMonthly">
+            <h3 data-i18n="chartIpcaMonthlyTitle">IPCA mensal</h3>
+            <p class="card-subtitle" data-i18n="chartIpcaMonthlySubtitle">
+              Variação mensal; meses negativos em vermelho.
+            </p>
+            <div class="canvas-wrap" id="wrapChartIpcaMonthly">
+              <canvas id="chartIpcaMonthly" role="img" aria-label="Gráfico IPCA mensal"></canvas>
+            </div>
+            <details class="data-details">
+              <summary data-i18n="viewData">Ver dados</summary>
+              <div class="table-wrap" id="tableChartIpcaMonthly"></div>
+            </details>
+          </article>
+
+          <article class="card chart-card" id="cardChartUnemployment">
+            <h3 data-i18n="chartUnemploymentTitle">Desemprego</h3>
+            <p class="card-subtitle" data-i18n="chartUnemploymentSubtitle">
+              Taxa de desocupação (PNAD Contínua, trimestre móvel).
+            </p>
+            <div class="canvas-wrap" id="wrapChartUnemployment">
+              <canvas id="chartUnemployment" role="img" aria-label="Gráfico Desemprego"></canvas>
+            </div>
+            <details class="data-details">
+              <summary data-i18n="viewData">Ver dados</summary>
+              <div class="table-wrap" id="tableChartUnemployment"></div>
+            </details>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-i18n="sourceLabel">Fonte: Banco Central do Brasil (SGS)</span>
+        <a id="sourceLink" href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener">
+          www3.bcb.gov.br/sgspub
+        </a>
+      </p>
+      <p class="last-update">
+        <span data-i18n="lastUpdateLabel">Última atualização:</span>
+        <span id="lastUpdate" class="num">—</span>
+      </p>
+    </footer>
+
+    <p id="srStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <script defer src="../vendor/chart.js-4.6.2/chart.umd.min.js"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>

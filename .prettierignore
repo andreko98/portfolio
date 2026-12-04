@@ -4,3 +4,4 @@ dist/
 .wrangler/
 package-lock.json
 site/public/favicon.ico
+demos/public/vendor/

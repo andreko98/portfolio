@@ -24,10 +24,16 @@ storage do portfólio, e vice-versa.
 - [ ] Respeita `prefers-reduced-motion`; textos com contraste AA.
 - [ ] Licenças de assets e dependências compatíveis com publicação.
 
+## Bibliotecas de terceiros
+
+Ficam em `demos/public/vendor/<lib>-<versão>/` (arquivo distribuído oficial + licença), servidas
+com cache imutável. Para atualizar, crie uma pasta com a nova versão em vez de sobrescrever.
+Fora do lint e do Prettier.
+
 ## Rodar localmente
 
 ```sh
-npx wrangler pages dev demos/public --port 8788
+npx wrangler dev --config demos/wrangler.jsonc --port 8788
 ```
 
 e no portfólio defina `PUBLIC_DEMOS_URL=http://localhost:8788` no arquivo `.env`.

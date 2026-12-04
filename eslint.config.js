@@ -4,7 +4,15 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist/', '**/.astro/', '**/node_modules/', '**/.wrangler/'] },
+  {
+    ignores: [
+      '**/dist/',
+      '**/.astro/',
+      '**/node_modules/',
+      '**/.wrangler/',
+      'demos/public/vendor/',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
