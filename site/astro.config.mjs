@@ -5,15 +5,30 @@ import { loadEnv } from 'vite';
 
 const DEFAULT_SITE_URL = 'https://andrekosch.andrekosch98.workers.dev';
 const DEFAULT_DEMOS_URL = 'https://andrekosch-demos.andrekosch98.workers.dev';
-const { SITE_URL = DEFAULT_SITE_URL, PUBLIC_DEMOS_URL = DEFAULT_DEMOS_URL } = loadEnv(
-  process.env.NODE_ENV ?? 'production',
-  process.cwd(),
-  '',
-);
-const demosOrigin = new URL(PUBLIC_DEMOS_URL).origin;
+const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+
+/**
+ * Empty values fall back to the default; malformed ones fail the build with a clear message.
+ * @param {string} name
+ * @param {string} fallback
+ */
+function readUrl(name, fallback) {
+  const value = env[name]?.trim() || fallback;
+  try {
+    return new URL(value).toString();
+  } catch {
+    throw new Error(`${name} inválida: "${value}". Use uma URL completa, ex.: ${fallback}`);
+  }
+}
+
+const siteUrl = readUrl('SITE_URL', DEFAULT_SITE_URL);
+const demosUrl = readUrl('PUBLIC_DEMOS_URL', DEFAULT_DEMOS_URL);
+const demosOrigin = new URL(demosUrl).origin;
+// astro:env reads process.env; keep it consistent with the normalized value.
+process.env.PUBLIC_DEMOS_URL = demosUrl;
 
 export default defineConfig({
-  site: SITE_URL,
+  site: siteUrl,
   trailingSlash: 'always',
   // Shiki uses inline styles that the CSP below blocks. Switch to Prism if code blocks are needed.
   markdown: { syntaxHighlight: false },
