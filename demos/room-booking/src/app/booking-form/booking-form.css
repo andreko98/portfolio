@@ -1,5 +1,17 @@
 .booking-form {
   max-width: 40rem;
+  margin: 8px auto 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+@media (max-width: 480px) {
+  .booking-form {
+    margin-top: 0;
+    padding: 16px;
+  }
 }
 
 h2 {
