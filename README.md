@@ -14,6 +14,7 @@ As demos ficam em outra origem de propósito: isoladas do portfólio, mas com ac
 ## Requisitos
 
 - Node.js 22.23+ (veja `.nvmrc`)
+- SDK do .NET 10 para compilar as demos (veja `demos/work-orders/global.json`)
 
 ## Rodar localmente
 
@@ -21,7 +22,10 @@ As demos ficam em outra origem de propósito: isoladas do portfólio, mas com ac
 npm install
 cp .env.example .env   # opcional: aponte PUBLIC_DEMOS_URL para as demos locais
 npm run dev            # portfólio em http://localhost:4321
-npx wrangler pages dev demos/public --port 8788   # demos (outro terminal)
+
+# demos (outro terminal)
+npm run build:demos    # gera as demos com build, que não são versionadas
+npx wrangler pages dev demos/public --port 8788
 ```
 
 ## Scripts
