@@ -15,6 +15,8 @@ As demos ficam em outra origem de propósito: isoladas do portfólio, mas com ac
 
 - Node.js 22.23+ (veja `.nvmrc`)
 - SDK do .NET 10 para compilar as demos (veja `demos/work-orders/global.json`)
+- Só para `npm run verify:api`: um SQL Server onde os testes possam criar e apagar bancos (por
+  exemplo LocalDB), em `SLA_SQL_CONNECTION`
 
 ## Rodar localmente
 
@@ -30,16 +32,17 @@ npx wrangler pages dev demos/public --port 8788
 
 ## Scripts
 
-| Comando          | Ação                                                |
-| ---------------- | --------------------------------------------------- |
-| `npm run dev`    | Servidor de desenvolvimento do portfólio            |
-| `npm run build`  | Build estático em `site/dist/`                      |
-| `npm run check`  | Checagem de tipos e de conteúdo (`astro check`)     |
-| `npm test`       | Testes unitários (`node:test`)                      |
-| `npm run lint`   | ESLint (inclui regras de acessibilidade)            |
-| `npm run format` | Prettier                                            |
-| `npm run smoke`  | Checa o site gerado (veja [`VERIFY.md`](VERIFY.md)) |
-| `npm run verify` | Tudo acima e os builds, como no CI                  |
+| Comando              | Ação                                                                      |
+| -------------------- | ------------------------------------------------------------------------- |
+| `npm run dev`        | Servidor de desenvolvimento do portfólio                                  |
+| `npm run build`      | Build estático em `site/dist/`                                            |
+| `npm run check`      | Checagem de tipos e de conteúdo (`astro check`)                           |
+| `npm test`           | Testes unitários (`node:test`)                                            |
+| `npm run lint`       | ESLint (inclui regras de acessibilidade)                                  |
+| `npm run format`     | Prettier                                                                  |
+| `npm run smoke`      | Checa o site gerado (veja [`VERIFY.md`](VERIFY.md))                       |
+| `npm run verify`     | Tudo acima e os builds, como no CI                                        |
+| `npm run verify:api` | API de relatório de SLA contra um SQL Server real, como o job `api` do CI |
 
 ## Conteúdo
 
