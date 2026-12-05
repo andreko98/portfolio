@@ -187,6 +187,9 @@ for (const [file, lang] of NOT_FOUND_PAGES) {
   if (pages.get(file)?.lang !== lang) fail(`${file}: missing, or <html lang> is not ${lang}`);
 }
 
+// Browsers and crawlers ask for this path without reading the page's icon link.
+if (!files.has('/favicon.ico')) fail('/favicon.ico: missing');
+
 const robots = files.has('/robots.txt') ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';
 const sitemap = robots.match(/^Sitemap:\s*(\S+)/m)?.[1];
 if (sitemap) checkReference(sitemap, '/robots.txt');

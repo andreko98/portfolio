@@ -18,7 +18,7 @@ It fails when any of these is broken in `site/dist`:
 - an internal `href`, `src`, `srcset`, `og:url`, `og:image`, `twitter:image`, sitemap or
   `robots.txt` URL that matches no file (case-sensitive), or a `#anchor` with no matching `id`;
 - a page (except the 404 pages) without `pt-BR` and `en-US` alternates that exist and link back;
-- a missing `404.html` (`pt-BR`) or `en/404.html` (`en-US`);
+- a missing `404.html` (`pt-BR`), `en/404.html` (`en-US`) or `favicon.ico`;
 - an `<img>` without `alt`; a page without exactly one `<h1>`, `<title>` and meta description;
 - a demo embed whose path has no `index.html` in `demos/public`.
 
@@ -133,6 +133,13 @@ In PowerShell use `curl.exe` instead of `curl`.
   `/en/`. `/en/nao-existe`: `<html lang="en-US">`, title and `<h1>` "Page not found", link to
   `/en/`. Neither built file has a `canonical` link or `og:url`. Needs `wrangler dev`: the Astro
   dev and preview servers do not pick the nested page.
+
+### Favicon
+
+- **Does:** pages link `favicon.svg`; `favicon.ico` (16, 32 and 48 px, rendered from the SVG) answers
+  clients that request that path directly.
+- **Run:** `curl -sI http://localhost:4321/favicon.ico`.
+- **Proof:** `200`, an `image/...` content type. Regenerate the file if the SVG changes.
 
 ### Headers
 
