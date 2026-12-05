@@ -71,7 +71,9 @@ In PowerShell use `curl.exe` instead of `curl`.
 - **Does:** lists every project; category buttons filter the cards.
 - **Run:** open `/projetos/` and `/en/projects/`.
 - **Proof:** 5 cards. Clicking "Jogo" / "Game" leaves only "Bug Breaker" and sets that button to
-  `aria-pressed="true"`; "Todos" / "All" brings back all 5.
+  `aria-pressed="true"`; "Todos" / "All" brings back all 5. Cumulative layout shift is 0 on a
+  slow load (the filter row is there from the first paint). With JavaScript disabled the filters
+  are hidden and all 5 cards show.
 
 ### Project pages, PT and EN
 
