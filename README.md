@@ -53,10 +53,10 @@ Dois Workers conectados a este repositório (Workers & Pages → Create → Impo
 ambos com _root directory_ na raiz do repo (o `package-lock.json` do monorepo fica lá). A pasta
 publicada vem de `site/wrangler.jsonc` e `demos/wrangler.jsonc`.
 
-| Worker             | Build command         | Deploy command                                      | Variáveis de build                                    |
-| ------------------ | --------------------- | --------------------------------------------------- | ----------------------------------------------------- |
-| `andrekosch`       | `npm run build`       | `npx wrangler deploy --config site/wrangler.jsonc`  | `NODE_VERSION=22`, `SITE_URL=…`, `PUBLIC_DEMOS_URL=…` |
-| `andrekosch-demos` | `npm run build:demos` | `npx wrangler deploy --config demos/wrangler.jsonc` | `NODE_VERSION=22`                                     |
+| Worker             | Build command         | Deploy command                                      | Preview command                                      | Variáveis de build                                    |
+| ------------------ | --------------------- | --------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------- |
+| `andrekosch`       | `npm run build`       | `npx wrangler deploy --config site/wrangler.jsonc`  | `npx wrangler preview --config site/wrangler.jsonc`  | `NODE_VERSION=22`, `SITE_URL=…`, `PUBLIC_DEMOS_URL=…` |
+| `andrekosch-demos` | `npm run build:demos` | `npx wrangler deploy --config demos/wrangler.jsonc` | `npx wrangler preview --config demos/wrangler.jsonc` | `NODE_VERSION=22`                                     |
 
 O nome do Worker no painel precisa ser igual ao `name` do `wrangler.jsonc`. Ao trocar de domínio,
 atualize `SITE_URL`, `PUBLIC_DEMOS_URL` e o `frame-ancestors` de `demos/public/_headers`.
