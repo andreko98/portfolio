@@ -151,7 +151,8 @@ In PowerShell use `curl.exe` instead of `curl`.
 - **Does:** security headers from the `_headers` files.
 - **Run:** `curl -sI http://localhost:4321/` and `curl -sI http://localhost:8788/bug-breaker/`.
 - **Proof:** the site sends `Content-Security-Policy: frame-ancestors 'none'`; the demos send a
-  `frame-ancestors` list that includes the portfolio and `http://localhost:4321`.
+  `frame-ancestors` list that includes the portfolio and `http://localhost:4321`. Both send
+  `Strict-Transport-Security: max-age=31536000; includeSubDomains` exactly once.
 
 ## Domain tests
 
