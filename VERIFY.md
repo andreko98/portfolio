@@ -60,7 +60,10 @@ In PowerShell use `curl.exe` instead of `curl`.
   Habilidades, Projetos em destaque, Formação, Vamos conversar (EN: About, Experience, Skills,
   Featured projects, Education, Let's talk). Three featured cards: economic dashboard, SQL
   benchmark, work orders. The header links About/Experience/Skills scroll to their sections
-  (hidden on screens narrower than 48rem).
+  (hidden on screens narrower than 48rem). Sections slide up as they enter the viewport but are
+  never faded (effective `opacity` 1 at first paint); with `prefers-reduced-motion: reduce` the
+  `.reveal` elements have `animation-name: none`. Lighthouse desktop accessibility on `/` and
+  `/en/`: 100.
 
 ### Projects list, PT and EN
 
