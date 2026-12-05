@@ -107,7 +107,10 @@ In PowerShell use `curl.exe` instead of `curl`.
 - **Does:** the PT/EN button in the header opens the same page in the other language.
 - **Run:** click it on `/`, `/projetos/` and any project page, in both directions.
 - **Proof:** `/` ⇄ `/en/`, `/projetos/` ⇄ `/en/projects/`, `/projetos/<slug>/` ⇄
-  `/en/projects/<slug>/`, and `<html lang>` flips between `pt-BR` and `en-US`.
+  `/en/projects/<slug>/`, and `<html lang>` flips between `pt-BR` and `en-US`. The link's
+  accessible name starts with its visible text ("EN: Read this page in English", "PT: Ler esta
+  página em português"), so voice control can "click EN" (Lighthouse
+  `label-content-name-mismatch` passes).
 
 ### CV downloads
 

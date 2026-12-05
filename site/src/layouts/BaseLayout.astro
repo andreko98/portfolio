@@ -120,7 +120,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
                 href={switchHref}
                 hreflang={LOCALE_TAGS[switchTo]}
                 lang={LOCALE_TAGS[switchTo]}
-                aria-label={t('nav.switchLanguageLabel')}
+                aria-label={`${t('nav.switchLanguage')}: ${t('nav.switchLanguageLabel')}`}
               >
                 {t('nav.switchLanguage')}
               </a>
