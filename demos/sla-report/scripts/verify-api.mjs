@@ -48,12 +48,15 @@ let failed = false;
 try {
   const script = join(temp, 'migrate.sql');
   dotnet('tool restore', ['tool', 'restore']);
+  // Build once; dotnet ef needs the restored, built project (a fresh checkout has neither).
+  dotnet('build', ['build', 'SlaReport.slnx']);
   dotnet('no pending model changes', [
     'ef',
     'migrations',
     'has-pending-model-changes',
     '--project',
     'SlaReport.Api',
+    '--no-build',
   ]);
   dotnet('idempotent migration script', [
     'ef',
@@ -62,11 +65,12 @@ try {
     '--idempotent',
     '--project',
     'SlaReport.Api',
+    '--no-build',
     '--output',
     script,
   ]);
   const evidence = join(temp, 'evidence.json');
-  dotnet('integration tests', ['test', 'SlaReport.slnx'], {
+  dotnet('integration tests', ['test', 'SlaReport.slnx', '--no-build'], {
     SLA_IDEMPOTENT_SCRIPT: script,
     SLA_EVIDENCE_OUT: evidence,
   });
