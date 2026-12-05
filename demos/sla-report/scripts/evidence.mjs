@@ -1,6 +1,7 @@
 // Evidence for the SLA report demo page (demos/public/sla-report/evidence.json).
 //   node evidence.mjs check                 used by `npm run verify` (no SQL Server): the committed evidence
-//                                           is well formed and was recorded from the current sources
+//                                           is well formed, was recorded from the current sources, and the
+//                                           numbers the project texts quote from it match it
 //   node evidence.mjs compare <file> [--update]
 //                                           used by `npm run verify:api`: stamps a freshly generated file with
 //                                           the source hash and fails if any deterministic field differs from
@@ -88,6 +89,65 @@ function problems(evidence) {
   return found;
 }
 
+/**
+ * Numbers the project texts quote from the evidence, as phrases filled from evidence.json. A text
+ * that loses or changes one of these phrases fails `npm run verify`.
+ */
+const QUOTED = [
+  {
+    file: 'site/src/content/projects/en/sla-report.md',
+    locale: 'en-US',
+    phrases: (n) => [
+      `${n.databaseRows} rows read when SQL Server aggregates and ${n.applicationRows} when the app does`,
+      `${n.workOrders} fictional orders, both send ${n.queries} queries`,
+      `the database version reads ${n.databaseRows} rows into the app, the application version ${n.applicationRows}.`,
+    ],
+  },
+  {
+    file: 'site/src/content/projects/pt/sla-report.md',
+    locale: 'pt-BR',
+    phrases: (n) => [
+      `${n.databaseRows} linhas lidas quando o SQL Server agrega e ${n.applicationRows} quando a aplicação agrega`,
+      `${n.workOrders} ordens fictícias, as duas enviam ${n.queries} consultas`,
+      `a versão no banco lê ${n.databaseRows} linhas para a aplicação, a versão na aplicação lê ${n.applicationRows}.`,
+    ],
+  },
+  {
+    file: 'site/src/assets/projects/sla-report.svg',
+    locale: 'en-US',
+    phrases: (n) => [
+      `>${n.databaseRows} rows read<`,
+      `>${n.applicationRows}<`,
+      `>${n.queries} queries each<`,
+    ],
+  },
+];
+
+function quotedTextProblems(evidence) {
+  const versions = evidence?.comparison?.versions ?? [];
+  const version = (name) => versions.find((v) => v.aggregation === name) ?? {};
+  const database = version('database');
+  const application = version('application');
+  if (database.queries !== application.queries) {
+    return [
+      'project texts say both versions send the same number of queries; the evidence differs',
+    ];
+  }
+  return QUOTED.flatMap(({ file, locale, phrases }) => {
+    const number = new Intl.NumberFormat(locale);
+    const text = readFileSync(join(repo, file), 'utf8').replace(/\s+/g, ' ');
+    const expected = phrases({
+      workOrders: number.format(evidence.dataset.workOrders),
+      queries: number.format(database.queries),
+      databaseRows: number.format(database.rowsReadIntoApp),
+      applicationRows: number.format(application.rowsReadIntoApp),
+    });
+    return expected
+      .filter((phrase) => !text.includes(phrase))
+      .map((phrase) => `${file} must say "${phrase}" (numbers from evidence.json)`);
+  });
+}
+
 function read(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
@@ -100,7 +160,7 @@ function fail(lines) {
 const [command, file, flag] = process.argv.slice(2);
 if (command === 'check') {
   const committed = read(committedPath);
-  const found = problems(committed);
+  const found = [...problems(committed), ...quotedTextProblems(committed)];
   const current = sourceHash();
   if (committed.source?.sha256 !== current.sha256) {
     found.push(

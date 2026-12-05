@@ -182,7 +182,9 @@ integration tests recorded against a real SQL Server.
   a pinned SQL Server 2025 Developer container.
 - **Update the evidence** after changing the API or its tests: `npm run verify:api -- --update`
   (optionally with `SLA_MACHINE_LABEL` describing the machine), then commit `evidence.json`.
-  `npm run verify` fails while the committed file was recorded from other sources ("stale").
+  `npm run verify` fails while the committed file was recorded from other sources ("stale"), and
+  when the PT/EN project texts or the thumbnail quote a number (orders, queries, rows read) that
+  differs from it ("must say …"). Update those texts in the same commit as the evidence.
 
 ## Clean up
 
