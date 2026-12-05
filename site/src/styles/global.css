@@ -133,13 +133,12 @@ html {
   }
 }
 
+/* Movement only: fading would leave text below AA contrast when it is half inside the viewport. */
 @keyframes reveal {
   from {
-    opacity: 0;
     transform: translateY(28px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

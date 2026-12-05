@@ -19,7 +19,7 @@ const usedCategories = PROJECT_CATEGORIES.filter((category) =>
 
 <div class="gallery" data-gallery>
   {usedCategories.length > 1 && (
-    <div class="gallery__filters" role="group" aria-label={t('filter.label')} hidden data-filters>
+    <div class="gallery__filters" role="group" aria-label={t('filter.label')} data-filters>
       <button type="button" class="button button--ghost" aria-pressed="true" data-filter="all">
         {t('filter.all')}
       </button>
@@ -48,7 +48,7 @@ const usedCategories = PROJECT_CATEGORIES.filter((category) =>
 </div>
 
 <script>
-  // Progressive enhancement: without JS every project stays visible and the filters stay hidden.
+  // Progressive enhancement: without JS every project stays visible and CSS hides the filters.
   for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
     const filters = gallery.querySelector<HTMLElement>('[data-filters]');
     if (!filters) continue;
@@ -57,7 +57,6 @@ const usedCategories = PROJECT_CATEGORIES.filter((category) =>
     const items = [...gallery.querySelectorAll<HTMLElement>('li[data-category]')];
     const emptyMessage = gallery.querySelector<HTMLElement>('[data-empty]');
 
-    filters.hidden = false;
     filters.addEventListener('click', (event) => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
       if (!button) return;
@@ -77,11 +76,18 @@ const usedCategories = PROJECT_CATEGORIES.filter((category) =>
 </script>
 
 <style>
-  .gallery__filters:not([hidden]) {
+  /* In the layout from the first paint: revealing it from the script would shift the grid. */
+  .gallery__filters {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: var(--space-4);
+  }
+
+  @media (scripting: none) {
+    .gallery__filters {
+      display: none;
+    }
   }
 
   .gallery__filters .button {
