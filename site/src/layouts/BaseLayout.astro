@@ -35,7 +35,9 @@ const hreflangLinks = LOCALES.flatMap((locale) => {
 const xDefaultPath = hreflangLinks.length > 1 ? alternates[DEFAULT_LOCALE] : undefined;
 const { name: siteName } = await getProfile(lang);
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// The 404 page answers any unknown URL, so it names no canonical one.
+const canonical =
+  Astro.url.pathname === '/404/' ? undefined : new URL(Astro.url.pathname, Astro.site);
 // Prevents "</script>" inside content from closing the JSON-LD block.
 const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 // Social preview (1200x630, the size LinkedIn, WhatsApp and X expect); one per language.
@@ -59,7 +61,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     {hreflangLinks.map((link) => (
       <link rel="alternate" hreflang={link.hreflang} href={link.href} />
     ))}
@@ -73,7 +75,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={LOCALE_TAGS[lang].replace('-', '_')} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />

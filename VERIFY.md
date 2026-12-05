@@ -123,7 +123,7 @@ In PowerShell use `curl.exe` instead of `curl`.
 - **Does:** bilingual "not found" page for unknown URLs.
 - **Run:** `curl -s -o /dev/null -w "%{http_code}" http://localhost:4321/nao-existe`, then open it.
 - **Proof:** status `404`; `<h1>` "Página não encontrada" with a link to `/`, and "Page not found"
-  with a link to `/en/`.
+  with a link to `/en/`; `site/dist/404.html` has no `canonical` link and no `og:url`.
 
 ### Headers
 
