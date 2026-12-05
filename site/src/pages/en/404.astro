@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { homePath } from '../../i18n/routes';
+---
+
+<BaseLayout
+  lang="en"
+  title="Page not found"
+  description="The page you are looking for does not exist."
+  alternates={{}}
+>
+  <h1>Page not found</h1>
+  <p>
+    <a href={homePath('en')}>Back to home</a>
+  </p>
+</BaseLayout>

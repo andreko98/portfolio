@@ -5,8 +5,11 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LOCALE_TAGS = ['pt-BR', 'en-US'];
-/** Single bilingual page: it has no translated twin. */
-const UNPAIRED_PAGES = new Set(['/404.html']);
+/** Cloudflare serves the nearest 404.html; they have no URL of their own, so no alternates. */
+const NOT_FOUND_PAGES = new Map([
+  ['/404.html', 'pt-BR'],
+  ['/en/404.html', 'en-US'],
+]);
 const URL_META = new Set(['og:url', 'og:image', 'twitter:image']);
 const TAG = /<([a-z][a-z0-9-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
 const ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
@@ -177,7 +180,11 @@ for (const [file, page] of pages) {
     if (attrs['data-demo'] !== undefined) checkDemo(attrs['data-src'], path);
   }
 
-  if (!UNPAIRED_PAGES.has(file)) checkTranslations(page, path, file);
+  if (!NOT_FOUND_PAGES.has(file)) checkTranslations(page, path, file);
+}
+
+for (const [file, lang] of NOT_FOUND_PAGES) {
+  if (pages.get(file)?.lang !== lang) fail(`${file}: missing, or <html lang> is not ${lang}`);
 }
 
 const robots = files.has('/robots.txt') ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';

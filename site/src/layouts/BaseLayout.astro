@@ -35,9 +35,10 @@ const hreflangLinks = LOCALES.flatMap((locale) => {
 const xDefaultPath = hreflangLinks.length > 1 ? alternates[DEFAULT_LOCALE] : undefined;
 const { name: siteName } = await getProfile(lang);
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
-// The 404 page answers any unknown URL, so it names no canonical one.
-const canonical =
-  Astro.url.pathname === '/404/' ? undefined : new URL(Astro.url.pathname, Astro.site);
+// The 404 pages answer any unknown URL, so they name no canonical one.
+const canonical = Astro.url.pathname.endsWith('/404/')
+  ? undefined
+  : new URL(Astro.url.pathname, Astro.site);
 // Prevents "</script>" inside content from closing the JSON-LD block.
 const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 // Social preview (1200x630, the size LinkedIn, WhatsApp and X expect); one per language.

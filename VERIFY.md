@@ -17,7 +17,8 @@ It fails when any of these is broken in `site/dist`:
 
 - an internal `href`, `src`, `srcset`, `og:url`, `og:image`, `twitter:image`, sitemap or
   `robots.txt` URL that matches no file (case-sensitive), or a `#anchor` with no matching `id`;
-- a page (except `404.html`) without `pt-BR` and `en-US` alternates that exist and link back;
+- a page (except the 404 pages) without `pt-BR` and `en-US` alternates that exist and link back;
+- a missing `404.html` (`pt-BR`) or `en/404.html` (`en-US`);
 - an `<img>` without `alt`; a page without exactly one `<h1>`, `<title>` and meta description;
 - a demo embed whose path has no `index.html` in `demos/public`.
 
@@ -122,12 +123,16 @@ In PowerShell use `curl.exe` instead of `curl`.
   page except 404 (14 today); both images are `200 image/png`, 1200×630. PT pages reference
   `og-pt.png`, EN pages `og-en.png`. URLs use `SITE_URL` (production by default).
 
-### 404 page
+### 404 pages, PT and EN
 
-- **Does:** bilingual "not found" page for unknown URLs.
-- **Run:** `curl -s -o /dev/null -w "%{http_code}" http://localhost:4321/nao-existe`, then open it.
-- **Proof:** status `404`; `<h1>` "Página não encontrada" with a link to `/`, and "Page not found"
-  with a link to `/en/`; `site/dist/404.html` has no `canonical` link and no `og:url`.
+- **Does:** unknown URLs get a "not found" page; Cloudflare serves the nearest `404.html`, so URLs
+  under `/en/` get the English one (`english-404` hook in `site/astro.config.mjs`).
+- **Run:** `curl -s -o /dev/null -w "%{http_code}" http://localhost:4321/nao-existe` and
+  `.../en/nao-existe`, then open both.
+- **Proof:** both `404`. `/nao-existe`: title and `<h1>` "Página não encontrada", links to `/` and
+  `/en/`. `/en/nao-existe`: `<html lang="en-US">`, title and `<h1>` "Page not found", link to
+  `/en/`. Neither built file has a `canonical` link or `og:url`. Needs `wrangler dev`: the Astro
+  dev and preview servers do not pick the nested page.
 
 ### Headers
 
