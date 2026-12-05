@@ -26,15 +26,16 @@ npx wrangler pages dev demos/public --port 8788   # demos (outro terminal)
 
 ## Scripts
 
-| Comando          | Ação                                            |
-| ---------------- | ----------------------------------------------- |
-| `npm run dev`    | Servidor de desenvolvimento do portfólio        |
-| `npm run build`  | Build estático em `site/dist/`                  |
-| `npm run check`  | Checagem de tipos e de conteúdo (`astro check`) |
-| `npm test`       | Testes unitários (`node:test`)                  |
-| `npm run lint`   | ESLint (inclui regras de acessibilidade)        |
-| `npm run format` | Prettier                                        |
-| `npm run verify` | Tudo acima, como no CI                          |
+| Comando          | Ação                                                |
+| ---------------- | --------------------------------------------------- |
+| `npm run dev`    | Servidor de desenvolvimento do portfólio            |
+| `npm run build`  | Build estático em `site/dist/`                      |
+| `npm run check`  | Checagem de tipos e de conteúdo (`astro check`)     |
+| `npm test`       | Testes unitários (`node:test`)                      |
+| `npm run lint`   | ESLint (inclui regras de acessibilidade)            |
+| `npm run format` | Prettier                                            |
+| `npm run smoke`  | Checa o site gerado (veja [`VERIFY.md`](VERIFY.md)) |
+| `npm run verify` | Tudo acima e os builds, como no CI                  |
 
 ## Conteúdo
 
