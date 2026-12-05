@@ -8,3 +8,9 @@ demos/public/vendor/
 demos/public/room-booking/
 demos/public/sql-benchmark/
 .angular/
+demos/public/work-orders/
+demos/work-orders/dotnet/
+demos/work-orders/dotnet/**/bin/
+demos/work-orders/dotnet/**/obj/
+demos/work-orders/dotnet/out/
+.dotnet/

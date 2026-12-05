@@ -13,3 +13,10 @@
 # Vite output is content-hashed, so these files never change in place either.
 /sql-benchmark/assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Vite output is content-hashed; only /work-orders/assets/* is immutable (not _framework, to avoid stale dotnet.js).
+/work-orders/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/work-orders/_framework/*
+  Cache-Control: public, max-age=0, must-revalidate

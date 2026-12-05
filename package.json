@@ -8,15 +8,16 @@
   "workspaces": [
     "site",
     "demos/room-booking",
-    "demos/sql-benchmark"
+    "demos/sql-benchmark",
+    "demos/work-orders"
   ],
   "scripts": {
     "dev": "npm run dev -w site",
     "build": "npm run build -w site",
-    "build:demos": "npm run build -w demos/room-booking && npm run build -w demos/sql-benchmark",
+    "build:demos": "npm run build -w demos/room-booking && npm run build -w demos/sql-benchmark && npm run build -w demos/work-orders",
     "preview": "npm run preview -w site",
     "check": "npm run check -w site",
-    "test": "npm run test -w site && npm run test -w demos/room-booking && npm run test -w demos/sql-benchmark",
+    "test": "npm run test -w site && npm run test -w demos/room-booking && npm run test -w demos/sql-benchmark && npm run test -w demos/work-orders",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

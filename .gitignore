@@ -27,3 +27,10 @@ demos/public/room-booking/
 
 # Vite build output (built on deploy)
 demos/public/sql-benchmark/
+
+# .NET build output and the SDK the build downloads on Linux (built on deploy)
+demos/public/work-orders/
+demos/work-orders/dotnet/**/bin/
+demos/work-orders/dotnet/**/obj/
+demos/work-orders/dotnet/out/
+.dotnet/

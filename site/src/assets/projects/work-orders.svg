@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0b1120"/>
+  <rect x="32" y="28" width="576" height="64" rx="10" fill="#111a2e" stroke="#19233a"/>
+  <circle cx="64" cy="60" r="13" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M64 47 V73" stroke="#38bdf8" stroke-width="3"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="90" y="66" fill="#e4eaf5" font-size="17" font-weight="700">OS-1007</text>
+    <text x="172" y="66" fill="#8f9bb3" font-size="15">R$ 5.000</text>
+  </g>
+  <rect x="456" y="46" width="132" height="28" rx="14" fill="#34d399" fill-opacity=".15" stroke="#34d399" stroke-width="1.5"/>
+  <text x="522" y="65" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">SLA ✓</text>
+  <g font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+    <rect x="32" y="128" width="120" height="40" rx="8" fill="#111a2e" stroke="#27324e"/>
+    <text x="92" y="153" fill="#e4eaf5">Aberta</text>
+    <rect x="184" y="128" width="120" height="40" rx="8" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24"/>
+    <text x="244" y="153" fill="#fbbf24">Aprovação</text>
+    <rect x="336" y="128" width="120" height="40" rx="8" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8"/>
+    <text x="396" y="153" fill="#38bdf8">Em campo</text>
+    <rect x="488" y="128" width="120" height="40" rx="8" fill="#34d399" fill-opacity=".12" stroke="#34d399"/>
+    <text x="548" y="153" fill="#34d399">Concluída</text>
+  </g>
+  <g stroke="#8f9bb3" stroke-width="2" fill="none">
+    <path d="M154 148 H180 M174 142 L180 148 L174 154"/>
+    <path d="M306 148 H332 M326 142 L332 148 L326 154"/>
+    <path d="M458 148 H484 M478 142 L484 148 L478 154"/>
+  </g>
+  <rect x="32" y="200" width="576" height="132" rx="10" fill="#111a2e" stroke="#19233a"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="14">
+    <text x="52" y="232" fill="#a78bfa">public static <tspan fill="#e4eaf5">Result&lt;WorkOrder&gt;</tspan> TransitionOrder(…)</text>
+    <text x="52" y="260" fill="#8f9bb3">if (IsTerminal(order.Status))</text>
+    <text x="76" y="284" fill="#e4eaf5">return Err(<tspan fill="#f87171">TERMINAL_STATUS</tspan>);</text>
+    <text x="52" y="312" fill="#8f9bb3">// C# · .NET 10 · WebAssembly</text>
+  </g>
+</svg>

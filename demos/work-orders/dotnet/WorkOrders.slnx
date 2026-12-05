@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WorkOrders.Domain/WorkOrders.Domain.csproj" />
+  <Project Path="WorkOrders.Wasm/WorkOrders.Wasm.csproj" />
+  <Project Path="WorkOrders.Tests/WorkOrders.Tests.csproj" />
+</Solution>

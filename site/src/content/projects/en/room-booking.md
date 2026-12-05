@@ -7,7 +7,7 @@ demoPath: /room-booking/
 thumbnail: ../../../assets/projects/room-booking.svg
 thumbnailAlt: Dark weekly calendar with colored booking blocks at different times.
 publishedAt: 2026-12-04
-featured: true
+featured: false
 ---
 
 ## The challenge

@@ -13,7 +13,12 @@ export default tseslint.config(
       'demos/public/vendor/',
       'demos/public/room-booking/',
       'demos/public/sql-benchmark/',
+      'demos/public/work-orders/',
       '**/.angular/',
+      'demos/work-orders/dotnet/',
+      '.dotnet/',
+      '**/bin/',
+      '**/obj/',
     ],
   },
   js.configs.recommended,
@@ -27,5 +32,9 @@ export default tseslint.config(
   {
     files: ['demos/**/*.{js,ts}'],
     languageOptions: { globals: globals.browser, sourceType: 'module' },
+  },
+  {
+    files: ['demos/work-orders/scripts/*.mjs'],
+    languageOptions: { globals: globals.node, sourceType: 'module' },
   },
 );
