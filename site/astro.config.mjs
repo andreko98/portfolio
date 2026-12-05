@@ -1,11 +1,14 @@
 // @ts-check
+import { fileURLToPath } from 'node:url';
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
 
 const DEFAULT_SITE_URL = 'https://andrekosch.andrekosch98.workers.dev';
 const DEFAULT_DEMOS_URL = 'https://andrekosch-demos.andrekosch98.workers.dev';
-const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+// `.env` lives at the repo root, but workspace scripts run from `site/`.
+const ENV_DIR = fileURLToPath(new URL('../', import.meta.url));
+const env = loadEnv(process.env.NODE_ENV ?? 'production', ENV_DIR, '');
 
 /**
  * Empty values fall back to the default; malformed ones fail the build with a clear message.

@@ -39,7 +39,8 @@ npx wrangler@4 dev --config site/wrangler.jsonc --port 4321
 npx wrangler@4 dev --config demos/wrangler.jsonc --port 8788
 ```
 
-Set `PUBLIC_DEMOS_URL` in the shell: a `.env` file at the repo root is not read by the site build.
+Instead of the shell variable you can set `PUBLIC_DEMOS_URL` in a `.env` file at the repo root (see
+`.env.example`); shell variables win over the file. Delete or edit it to build for production URLs.
 `wrangler` is not a project dependency; `npx` downloads it on first use. It applies `_headers`
 and the 404 handling like the deployed Worker. For editing (not for proof) use `npm run dev`.
 
