@@ -105,6 +105,11 @@ In PowerShell use `curl.exe` instead of `curl`.
 `work-orders` downloads the .NET runtime first; give it a few seconds. `sla-report` only reads its
 own `evidence.json`; it never calls the API.
 
+Links that open a new tab work from inside the frame (the sandbox has `allow-popups` and
+`allow-popups-to-escape-sandbox`, and nothing else beyond scripts, same-origin and forms): in
+`sla-report`, "API source code" / "Código da API" opens GitHub in a new tab; in
+`economic-dashboard`, the footer link opens the Banco Central SGS site. The portfolio tab stays put.
+
 ### Language switcher
 
 - **Does:** the PT/EN button in the header opens the same page in the other language.

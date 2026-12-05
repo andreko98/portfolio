@@ -62,8 +62,14 @@ const displayUrl = `${new URL(src).host}${demoPath}`;
       iframe.className = 'demo__frame';
       // Cross-origin demo: allow-same-origin is safe here and lets the demo use its own storage.
       // allow-forms lets demos handle <form> submit events; their CSP still blocks posting anywhere.
+      // allow-popups lets target="_blank" links (source code, data sources) open a new tab, and
+      // allow-popups-to-escape-sandbox lets that tab load as a normal page (e.g. GitHub).
+      // No allow-top-navigation: a demo cannot replace the portfolio page.
       // No allow-modals: demos must use in-page dialogs instead of alert()/confirm().
-      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
+      iframe.setAttribute(
+        'sandbox',
+        'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox',
+      );
       iframe.allow = 'fullscreen';
       stage.replaceChildren(iframe);
       iframe.focus();
