@@ -2,6 +2,8 @@
 // Needs the .NET 10 SDK and SLA_SQL_CONNECTION, a connection string without a database, for example
 //   Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true
 // The tests create uniquely named databases and drop them. `npm run verify` does not need SQL Server.
+// The evidence test writes a fresh evidence file; it must match the committed one in every deterministic
+// field. `npm run verify:api -- --update` writes it instead (set SLA_MACHINE_LABEL to label the timings).
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -63,7 +65,24 @@ try {
     '--output',
     script,
   ]);
-  dotnet('integration tests', ['test', 'SlaReport.slnx'], { SLA_IDEMPOTENT_SCRIPT: script });
+  const evidence = join(temp, 'evidence.json');
+  dotnet('integration tests', ['test', 'SlaReport.slnx'], {
+    SLA_IDEMPOTENT_SCRIPT: script,
+    SLA_EVIDENCE_OUT: evidence,
+  });
+  const update = process.argv.includes('--update');
+  const compare = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL('evidence.mjs', import.meta.url)), 'compare', evidence].concat(
+      update ? ['--update'] : [],
+    ),
+    { stdio: 'inherit' },
+  );
+  if (compare.status !== 0) {
+    throw new Error(
+      update ? 'writing the evidence failed' : 'evidence differs from the committed file',
+    );
+  }
 } catch (error) {
   failed = true;
   console.error(`verify:api: ${error.message}`);

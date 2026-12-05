@@ -15,3 +15,4 @@ demos/work-orders/dotnet/**/obj/
 demos/work-orders/dotnet/out/
 .dotnet/
 demos/sla-report/dotnet/
+demos/public/sla-report/evidence.json

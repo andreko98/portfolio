@@ -22,7 +22,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "smoke": "node site/scripts/smoke.mjs",
-    "verify": "npm run format:check && npm run lint && npm run check && npm run test && npm run build && npm run build:demos && npm run smoke",
+    "verify": "npm run format:check && npm run lint && node demos/sla-report/scripts/evidence.mjs check && npm run check && npm run test && npm run build && npm run build:demos && npm run smoke",
     "verify:api": "node demos/sla-report/scripts/verify-api.mjs"
   },
   "devDependencies": {
