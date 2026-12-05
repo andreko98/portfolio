@@ -60,6 +60,13 @@ public static class SlaReportQueries
     private static IQueryable<WorkOrder> OrdersInPeriod(SlaDbContext db, int companyId, DateOnly from, DateOnly to)
     {
         var start = from.ToDateTime(TimeOnly.MinValue);
+        if (to == DateOnly.MaxValue)
+        {
+            // The last representable day has no next midnight to use as the exclusive end.
+            return db.WorkOrders.AsNoTracking()
+                .Where(o => o.CompanyId == companyId && o.CreatedAt >= start);
+        }
+
         var end = to.AddDays(1).ToDateTime(TimeOnly.MinValue);
         return db.WorkOrders.AsNoTracking()
             .Where(o => o.CompanyId == companyId && o.CreatedAt >= start && o.CreatedAt < end);

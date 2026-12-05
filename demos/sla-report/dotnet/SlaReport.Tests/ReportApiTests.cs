@@ -61,10 +61,14 @@ public sealed class ReportApiTests(ApiFixture api)
         Assert.Empty(api.Recorder.Commands);
     }
 
-    [Fact]
-    public async Task Empty_period_returns_zero_counts_and_no_rates()
+    [Theory]
+    [InlineData("from=2025-01-01&to=2025-01-31")]
+    [InlineData("from=0001-01-01&to=0001-01-01")]
+    [InlineData("from=9999-12-31&to=9999-12-31")]
+    [InlineData("from=9999-01-01&to=9999-12-31&aggregation=application")]
+    public async Task Empty_period_returns_zero_counts_and_no_rates(string query)
     {
-        var response = await api.Client.GetAsync(ReportUrl(1, "from=2025-01-01&to=2025-01-31"));
+        var response = await api.Client.GetAsync(ReportUrl(1, query));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
