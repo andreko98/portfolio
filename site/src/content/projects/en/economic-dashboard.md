@@ -7,7 +7,7 @@ demoPath: /economic-dashboard/
 thumbnail: ../../../assets/projects/economic-dashboard.svg
 thumbnailAlt: Dark dashboard with indicator cards, a line chart and a bar chart.
 publishedAt: 2026-12-04
-featured: true
+featured: false
 ---
 
 ## The challenge

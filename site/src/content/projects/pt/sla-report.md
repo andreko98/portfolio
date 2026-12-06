@@ -7,6 +7,7 @@ demoPath: /sla-report/
 thumbnail: ../../../assets/projects/sla-report.svg
 thumbnailAlt: Requisição de relatório de SLA com duas barras, 5 linhas lidas quando o SQL Server agrega e 40.001 quando a aplicação agrega, e a mesma resposta.
 publishedAt: 2026-12-05
+featured: true
 sourceUrl: https://github.com/andreko98/portfolio/tree/main/demos/sla-report
 ---
 

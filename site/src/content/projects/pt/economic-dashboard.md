@@ -7,7 +7,7 @@ demoPath: /economic-dashboard/
 thumbnail: ../../../assets/projects/economic-dashboard.svg
 thumbnailAlt: Painel escuro com cartões de indicadores, um gráfico de linhas e um gráfico de barras.
 publishedAt: 2026-12-04
-featured: true
+featured: false
 ---
 
 ## O desafio

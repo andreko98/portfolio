@@ -7,6 +7,7 @@ demoPath: /sla-report/
 thumbnail: ../../../assets/projects/sla-report.svg
 thumbnailAlt: An SLA report request with two bars, 5 rows read when SQL Server aggregates and 40,001 when the app does, and the same response.
 publishedAt: 2026-12-05
+featured: true
 sourceUrl: https://github.com/andreko98/portfolio/tree/main/demos/sla-report
 ---
 

@@ -60,7 +60,7 @@ In PowerShell use `curl.exe` instead of `curl`.
 - **Run:** open `/` and `/en/`.
 - **Proof:** one `<h1>` "André Koschnik". Section headings, in order: Sobre, Experiência,
   Habilidades, Projetos em destaque, Formação, Vamos conversar (EN: About, Experience, Skills,
-  Featured projects, Education, Let's talk). Three featured cards: economic dashboard, SQL
+  Featured projects, Education, Let's talk). Three featured cards: SLA report, SQL
   benchmark, work orders. The header links About/Experience/Skills scroll to their sections
   (hidden on screens narrower than 48rem). Sections slide up as they enter the viewport but are
   never faded (effective `opacity` 1 at first paint); with `prefers-reduced-motion: reduce` the
