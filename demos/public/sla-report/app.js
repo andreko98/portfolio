@@ -59,7 +59,7 @@ const STRINGS = Object.freeze({
         `${orders} ordens fictícias de ${companies} empresas, semente ${seed}`,
     },
     ciNote:
-      'Um job de CI separado roda de novo os testes contra o SQL Server 2025 Developer, gera este arquivo outra vez e falha se algo além dos tempos e das versões mudar.',
+      'Um job de CI separado roda os testes de novo contra o SQL Server 2025 (edição Enterprise Developer), gera este arquivo outra vez e falha se algo mudar além dos tempos e das versões de servidor e de runtime. As versões dos pacotes também são comparadas.',
     linkSource: 'Código da API',
     linkTests: 'Testes de integração',
     linkCi: 'Workflow de CI',
@@ -122,7 +122,7 @@ const STRINGS = Object.freeze({
         `${orders} fictional work orders from ${companies} companies, seed ${seed}`,
     },
     ciNote:
-      'A separate CI job reruns the tests against SQL Server 2025 Developer, regenerates this file and fails if anything other than timings and versions changes.',
+      'A separate CI job reruns the tests against SQL Server 2025 (Enterprise Developer edition), regenerates this file and fails if anything changes other than timings and the server and runtime versions. Package versions are compared too.',
     linkSource: 'API source code',
     linkTests: 'Integration tests',
     linkCi: 'CI workflow',

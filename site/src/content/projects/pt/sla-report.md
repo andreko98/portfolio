@@ -23,8 +23,9 @@ HTTP → EF Core → SQL Server, com evidência gravada em vez de promessas.
   totais e contagens por prioridade (ordens, concluídas, no prazo, atrasadas, abertas). Entrada
   inválida recebe 400 `application/problem+json` antes de qualquer consulta.
 - **EF Core 10 no SQL Server:** uma migration, e o script idempotente é aplicado duas vezes num
-  banco vazio nos testes sem mudar nada na segunda vez. O nível de compatibilidade é fixo, então o
-  SQL Server 2019 e o 2025 recebem o mesmo SQL.
+  banco vazio nos testes sem mudar nada na segunda vez. O nível de compatibilidade é fixo para que
+  o SQL Server 2019 e o 2025 recebam o mesmo SQL; o job de CI confere isso comparando o SQL gerado
+  contra o SQL Server 2025 com o SQL gravado no 2019.
 - **Uma única mudança isolada:** duas versões do relatório só diferem em onde as contagens por
   prioridade são calculadas. Nos dados gravados, 120.000 ordens fictícias, as duas enviam 2
   consultas e devolvem o mesmo corpo; a versão no banco lê 5 linhas para a aplicação, a versão na
@@ -34,8 +35,9 @@ HTTP → EF Core → SQL Server, com evidência gravada em vez de promessas.
   execução num banco descartável. Veja os
   [testes de integração](https://github.com/andreko98/portfolio/tree/main/demos/sla-report/dotnet/SlaReport.Tests).
 - **Evidência conferida pelo CI:** o demo mostra um arquivo gravado pelos testes e carimbado com um
-  hash das fontes. Um job de CI separado roda os testes de novo contra o SQL Server 2025 Developer e
-  falha se algo além dos tempos e das versões mudar.
+  hash das fontes. Um job de CI separado roda os testes de novo contra o SQL Server 2025 (edição
+  Enterprise Developer) e falha se algo mudar além dos tempos e das versões de servidor e de
+  runtime; as versões dos pacotes também são comparadas.
 - **Demo leve:** a página é estática e mostra exemplos gravados; ela não chama uma API ao vivo.
   Para regras de negócio como alçada de aprovação, SLA e auditoria, veja o
   [demo de ordens de serviço](/projetos/work-orders/).

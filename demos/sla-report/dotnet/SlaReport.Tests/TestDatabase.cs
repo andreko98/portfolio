@@ -5,7 +5,7 @@ namespace SlaReport.Tests;
 
 /// <summary>
 /// A database with a unique name on the server given in SLA_SQL_CONNECTION, dropped on dispose.
-/// Locally that is LocalDB; in CI a SQL Server 2025 Developer container.
+/// Locally that is LocalDB; in CI a SQL Server 2025 Enterprise Developer container.
 /// </summary>
 public sealed class TestDatabase : IAsyncDisposable
 {

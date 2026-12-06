@@ -24,7 +24,8 @@ EF Core → SQL Server, with recorded evidence instead of claims.
   `application/problem+json` before any query runs.
 - **EF Core 10 on SQL Server:** one migration, and its idempotent script is applied twice to an
   empty database in the tests without changing anything the second time. The compatibility level
-  is pinned, so SQL Server 2019 and 2025 get the same SQL.
+  is pinned so that SQL Server 2019 and 2025 get the same SQL; the CI job checks this by comparing
+  the SQL generated against SQL Server 2025 with the SQL recorded on 2019.
 - **One isolated change:** two versions of the report differ only in where the per-priority counts
   are computed. On the recorded dataset of 120,000 fictional orders, both send 2 queries and return
   the same body; the database version reads 5 rows into the app, the application version 40,001.
@@ -33,8 +34,9 @@ EF Core → SQL Server, with recorded evidence instead of claims.
   run on a throwaway database. See the
   [integration tests](https://github.com/andreko98/portfolio/tree/main/demos/sla-report/dotnet/SlaReport.Tests).
 - **Evidence that CI checks:** the demo shows a file recorded by the tests and stamped with a hash
-  of the sources. A separate CI job reruns the tests against SQL Server 2025 Developer and fails if
-  anything except timings and versions differs.
+  of the sources. A separate CI job reruns the tests against SQL Server 2025 (Enterprise Developer
+  edition) and fails if anything differs except timings and the server and runtime versions;
+  package versions are compared too.
 - **Light demo:** the page is static and shows recorded examples; it does not call a live API. For
   business rules such as approval limits, SLA and audit trail, see the
   [work orders demo](/en/projects/work-orders/).

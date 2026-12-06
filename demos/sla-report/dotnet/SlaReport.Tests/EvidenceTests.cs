@@ -81,7 +81,7 @@ public sealed class EvidenceTests(ApiFixture api)
             },
             ["informational"] = new JsonObject
             {
-                ["note"] = "Not compared by CI: timings and versions depend on the machine and the server.",
+                ["note"] = "Not compared by CI: timings and the server and runtime versions depend on the machine and the server.",
                 ["generatedAt"] = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
                 ["environment"] = await EnvironmentAsync(),
                 ["timing"] = await TimeAsync(),
