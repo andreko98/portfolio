@@ -1,0 +1,264 @@
+{
+  "source": {
+    "root": "demos/sla-report/dotnet",
+    "files": 22,
+    "sha256": "c11bb4ff01708a6ae2e8428df55137e3723c695c430bf20ed019fc59274c462c"
+  },
+  "schema": 1,
+  "stack": {
+    "efCore": "10.0.15",
+    "sqlClient": "6.1.7",
+    "compatibilityLevel": 150
+  },
+  "dataset": {
+    "description": "Fictional work orders generated from a fixed seed",
+    "seed": 20261205,
+    "companies": 3,
+    "ordersPerCompany": 40000,
+    "workOrders": 120000,
+    "openedBetween": "2026-01-01/2026-12-31"
+  },
+  "examples": [
+    {
+      "name": "report",
+      "request": {
+        "method": "GET",
+        "url": "/api/companies/1/sla-report?from=2026-01-01&to=2026-03-31"
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "companyId": 1,
+          "from": "2026-01-01",
+          "to": "2026-03-31",
+          "totals": {
+            "orders": 9863,
+            "completed": 8897,
+            "onTime": 5101,
+            "late": 3796,
+            "open": 966,
+            "onTimeRate": 0.5733
+          },
+          "byPriority": [
+            {
+              "priority": "P1",
+              "orders": 999,
+              "completed": 913,
+              "onTime": 536,
+              "late": 377,
+              "open": 86,
+              "onTimeRate": 0.5871
+            },
+            {
+              "priority": "P2",
+              "orders": 1979,
+              "completed": 1789,
+              "onTime": 1014,
+              "late": 775,
+              "open": 190,
+              "onTimeRate": 0.5668
+            },
+            {
+              "priority": "P3",
+              "orders": 3958,
+              "completed": 3563,
+              "onTime": 2066,
+              "late": 1497,
+              "open": 395,
+              "onTimeRate": 0.5798
+            },
+            {
+              "priority": "P4",
+              "orders": 2927,
+              "completed": 2632,
+              "onTime": 1485,
+              "late": 1147,
+              "open": 295,
+              "onTimeRate": 0.5642
+            }
+          ]
+        }
+      },
+      "sqlQueries": 2
+    },
+    {
+      "name": "validation-error",
+      "request": {
+        "method": "GET",
+        "url": "/api/companies/1/sla-report?from=2026-03-31&to=2026-01-01"
+      },
+      "response": {
+        "status": 400,
+        "contentType": "application/problem+json",
+        "body": {
+          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+          "title": "One or more validation errors occurred.",
+          "status": 400,
+          "errors": {
+            "to": [
+              "Must be on or after 'from'."
+            ]
+          },
+          "traceId": "(varies per request)"
+        }
+      },
+      "sqlQueries": 0
+    }
+  ],
+  "comparison": {
+    "request": {
+      "method": "GET",
+      "url": "/api/companies/1/sla-report?from=2026-01-01&to=2026-12-31&aggregation={database|application}"
+    },
+    "isolatedChange": "where the per-priority counts are computed; the filter, the WorkOrders columns read and AsNoTracking are the same",
+    "versions": [
+      {
+        "aggregation": "database",
+        "queries": 2,
+        "rowsReadIntoApp": 5,
+        "responseSha256": "df6b01750b6a8dbf5370d85f6aaea5430d90ee2d22aa62a3313f600409bb07c5",
+        "commands": [
+          {
+            "sql": "SELECT CASE\n    WHEN EXISTS (\n        SELECT 1\n        FROM [Companies] AS [c]\n        WHERE [c].[Id] = @companyId) THEN CAST(1 AS bit)\n    ELSE CAST(0 AS bit)\nEND",
+            "parameters": [
+              {
+                "name": "@companyId",
+                "value": "1"
+              }
+            ],
+            "rowsRead": 1
+          },
+          {
+            "sql": "SELECT [w].[Priority], COUNT(*), COUNT(CASE\n    WHEN [w].[CompletedAt] IS NOT NULL THEN 1\nEND), COUNT(CASE\n    WHEN [w].[CompletedAt] IS NOT NULL AND [w].[CompletedAt] <= [w].[DueAt] THEN 1\nEND)\nFROM [WorkOrders] AS [w]\nWHERE [w].[CompanyId] = @companyId AND [w].[CreatedAt] >= @start AND [w].[CreatedAt] < @end\nGROUP BY [w].[Priority]",
+            "parameters": [
+              {
+                "name": "@companyId",
+                "value": "1"
+              },
+              {
+                "name": "@start",
+                "value": "2026-01-01T00:00:00"
+              },
+              {
+                "name": "@end",
+                "value": "2027-01-01T00:00:00"
+              }
+            ],
+            "rowsRead": 4
+          }
+        ]
+      },
+      {
+        "aggregation": "application",
+        "queries": 2,
+        "rowsReadIntoApp": 40001,
+        "responseSha256": "df6b01750b6a8dbf5370d85f6aaea5430d90ee2d22aa62a3313f600409bb07c5",
+        "commands": [
+          {
+            "sql": "SELECT CASE\n    WHEN EXISTS (\n        SELECT 1\n        FROM [Companies] AS [c]\n        WHERE [c].[Id] = @companyId) THEN CAST(1 AS bit)\n    ELSE CAST(0 AS bit)\nEND",
+            "parameters": [
+              {
+                "name": "@companyId",
+                "value": "1"
+              }
+            ],
+            "rowsRead": 1
+          },
+          {
+            "sql": "SELECT [w].[Priority], [w].[DueAt], [w].[CompletedAt]\nFROM [WorkOrders] AS [w]\nWHERE [w].[CompanyId] = @companyId AND [w].[CreatedAt] >= @start AND [w].[CreatedAt] < @end",
+            "parameters": [
+              {
+                "name": "@companyId",
+                "value": "1"
+              },
+              {
+                "name": "@start",
+                "value": "2026-01-01T00:00:00"
+              },
+              {
+                "name": "@end",
+                "value": "2027-01-01T00:00:00"
+              }
+            ],
+            "rowsRead": 40000
+          }
+        ]
+      }
+    ],
+    "sameResponseBody": true
+  },
+  "informational": {
+    "note": "Not compared by CI: timings and the server and runtime versions depend on the machine and the server.",
+    "generatedAt": "2026-12-06T00:45:42Z",
+    "environment": {
+      "machineLabel": "Local dev PC: Windows 11, 16 logical CPUs, 32 GB RAM, SQL Server 2019 LocalDB",
+      "sqlServerVersion": "15.0.4382.1",
+      "sqlServerEdition": "Express Edition (64-bit)",
+      "os": "Microsoft Windows 10.0.26200",
+      "dotnet": ".NET 10.0.14",
+      "logicalCpus": 16
+    },
+    "timing": {
+      "method": "In-process HTTP request (TestServer) through EF Core to SQL Server, response body read; 3 warm-up runs per version, then 20 samples per version in alternating order.",
+      "unit": "ms",
+      "request": "/api/companies/1/sla-report?from=2026-01-01&to=2026-12-31",
+      "warmupRunsPerVersion": 3,
+      "samplesPerVersion": 20,
+      "database": {
+        "median": 13.22,
+        "min": 11.55,
+        "max": 15.89,
+        "samples": [
+          14.58,
+          14.37,
+          12.12,
+          14.27,
+          12.12,
+          13,
+          12.8,
+          14.37,
+          12.87,
+          14.45,
+          12.66,
+          13.9,
+          13.6,
+          15.89,
+          12.02,
+          13.45,
+          12.53,
+          12.31,
+          11.55,
+          13.65
+        ]
+      },
+      "application": {
+        "median": 79.68,
+        "min": 69.7,
+        "max": 105.21,
+        "samples": [
+          86.31,
+          76.64,
+          79.65,
+          105.21,
+          83.45,
+          79.71,
+          104.76,
+          84.22,
+          77.34,
+          77.34,
+          75.87,
+          88.83,
+          78.1,
+          82.86,
+          88.05,
+          74.73,
+          73.95,
+          98.25,
+          71.35,
+          69.7
+        ]
+      }
+    }
+  }
+}

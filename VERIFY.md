@@ -7,10 +7,11 @@ update its entry in the same commit.
 
 ```sh
 npm ci
-npm run verify   # format, lint, astro check, tests, site build, demo builds, smoke (same as CI)
+npm run verify   # format, lint, evidence check, astro check, tests, site build, demo builds, smoke (same as CI)
 ```
 
-`verify` needs Node 22 and the .NET 10 SDK (see `demos/work-orders/global.json`).
+`verify` needs Node 22 and the .NET 10 SDK (see `demos/work-orders/global.json`). It does not need
+SQL Server: the SLA report API has its own command, `npm run verify:api` (see SLA report API below).
 
 `npm run smoke` alone re-checks an existing build (`npm run build && npm run build:demos`).
 It fails when any of these is broken in `site/dist`:
@@ -70,16 +71,16 @@ In PowerShell use `curl.exe` instead of `curl`.
 
 - **Does:** lists every project; category buttons filter the cards.
 - **Run:** open `/projetos/` and `/en/projects/`.
-- **Proof:** 5 cards. Clicking "Jogo" / "Game" leaves only "Bug Breaker" and sets that button to
-  `aria-pressed="true"`; "Todos" / "All" brings back all 5. Cumulative layout shift is 0 on a
+- **Proof:** 6 cards. Clicking "Jogo" / "Game" leaves only "Bug Breaker" and sets that button to
+  `aria-pressed="true"`; "Todos" / "All" brings back all 6. Cumulative layout shift is 0 on a
   slow load (the filter row is there from the first paint). With JavaScript disabled the filters
-  are hidden and all 5 cards show.
+  are hidden and all 6 cards show.
 
 ### Project pages, PT and EN
 
 - **Does:** title, summary, stack, demo player and write-up.
 - **Run:** open `/projetos/<slug>/` and `/en/projects/<slug>/` for `bug-breaker`,
-  `economic-dashboard`, `room-booking`, `sql-benchmark`, `work-orders`.
+  `economic-dashboard`, `room-booking`, `sla-report`, `sql-benchmark`, `work-orders`.
 - **Proof:** HTTP 200 and the `<h1>` is the project title in the page language. Before "Run
   project" is clicked the page has no `<iframe>`.
 
@@ -96,11 +97,18 @@ In PowerShell use `curl.exe` instead of `curl`.
 | `bug-breaker`        | button "Começar"                                  | "Original breakout"                            |
 | `economic-dashboard` | "Indicadores-chave" with Selic and IPCA values    | "Key indicators" with Selic and IPCA values    |
 | `room-booking`       | "Agenda semanal" with a Monday to Friday grid     | "Weekly schedule" with a Monday to Friday grid |
+| `sla-report`         | badge "gravado", "Resultado vindo do banco" table | badge "recorded", "Result from the database"   |
 | `sql-benchmark`      | "ordens de serviço fictícias, geradas em … ms"    | "fictional service orders, generated in … ms"  |
 | `work-orders`        | "Ordens de Serviço White-Label" and company rules | "White-Label Work Orders" and company rules    |
 
 `economic-dashboard` calls the Banco Central API from the browser, so it needs internet access.
-`work-orders` downloads the .NET runtime first; give it a few seconds.
+`work-orders` downloads the .NET runtime first; give it a few seconds. `sla-report` only reads its
+own `evidence.json`; it never calls the API.
+
+Links that open a new tab work from inside the frame (the sandbox has `allow-popups` and
+`allow-popups-to-escape-sandbox`, and nothing else beyond scripts, same-origin and forms): in
+`sla-report`, "API source code" / "Código da API" opens GitHub in a new tab; in
+`economic-dashboard`, the footer link opens the Banco Central SGS site. The portfolio tab stays put.
 
 ### Language switcher
 
@@ -125,7 +133,7 @@ In PowerShell use `curl.exe` instead of `curl`.
 - **Run:** `curl -s http://localhost:4321/robots.txt`, `.../sitemap-index.xml`,
   `.../sitemap-0.xml`, `curl -sI .../og/og-pt.png` (and `og-en.png`).
 - **Proof:** robots allows `/` and names `sitemap-index.xml`; `sitemap-0.xml` has one `<loc>` per
-  page except 404 (14 today); both images are `200 image/png`, 1200×630. PT pages reference
+  page except 404 (16 today); both images are `200 image/png`, 1200×630. PT pages reference
   `og-pt.png`, EN pages `og-en.png`. URLs use `SITE_URL` (production by default).
 
 ### 404 pages, PT and EN
@@ -158,6 +166,31 @@ In PowerShell use `curl.exe` instead of `curl`.
 
 `npm test` runs the site, room booking, SQL benchmark and work orders tests (including xUnit).
 `bug-breaker` and `economic-dashboard` have no automated tests: use the demo embed check.
+
+## SLA report API
+
+The API in `demos/sla-report/dotnet` is never deployed; its demo page shows evidence that its
+integration tests recorded against a real SQL Server.
+
+- **Does:** `GET /api/companies/{id}/sla-report?from=&to=[&aggregation=database|application]`
+  through EF Core to SQL Server; the tests also record `demos/public/sla-report/evidence.json`.
+- **Run:** with the .NET 10 SDK and a SQL Server the tests may create and drop databases on, for
+  example LocalDB:
+
+  ```sh
+  SLA_SQL_CONNECTION='Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true' npm run verify:api
+  ```
+
+- **Proof:** it prints `no pending model changes OK`, `idempotent migration script OK`, `Passed!`
+  with 0 failed, and `evidence: deterministic fields match the committed evidence`, and exits 0.
+  No `sla_*` database is left on the server. CI runs the same command in the `api` job against
+  a pinned SQL Server 2025 container with `MSSQL_PID: EnterpriseDeveloper` (2025 lists
+  `EnterpriseDeveloper` and `StandardDeveloper`, no plain `Developer`).
+- **Update the evidence** after changing the API or its tests: `npm run verify:api -- --update`
+  (optionally with `SLA_MACHINE_LABEL` describing the machine), then commit `evidence.json`.
+  `npm run verify` fails while the committed file was recorded from other sources ("stale"), and
+  when the PT/EN project texts or the thumbnail quote a number (orders, queries, rows read) that
+  differs from it ("must say …"). Update those texts in the same commit as the evidence.
 
 ## Clean up
 

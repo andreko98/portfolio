@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SlaReport.Api/SlaReport.Api.csproj" />
+  <Project Path="SlaReport.Tests/SlaReport.Tests.csproj" />
+</Solution>

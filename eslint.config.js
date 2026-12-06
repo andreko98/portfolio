@@ -16,6 +16,7 @@ export default tseslint.config(
       'demos/public/work-orders/',
       '**/.angular/',
       'demos/work-orders/dotnet/',
+      'demos/sla-report/dotnet/',
       '.dotnet/',
       '**/bin/',
       '**/obj/',
@@ -34,7 +35,7 @@ export default tseslint.config(
     languageOptions: { globals: globals.browser, sourceType: 'module' },
   },
   {
-    files: ['demos/work-orders/scripts/*.mjs'],
+    files: ['demos/work-orders/scripts/*.mjs', 'demos/sla-report/scripts/*.mjs'],
     languageOptions: { globals: globals.node, sourceType: 'module' },
   },
 );

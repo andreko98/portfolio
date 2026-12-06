@@ -34,3 +34,7 @@ demos/work-orders/dotnet/**/bin/
 demos/work-orders/dotnet/**/obj/
 demos/work-orders/dotnet/out/
 .dotnet/
+
+# SLA report API (.NET build output; tested in CI, never deployed)
+demos/sla-report/dotnet/**/bin/
+demos/sla-report/dotnet/**/obj/

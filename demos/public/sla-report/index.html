@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>API de Relatório de SLA</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <p class="eyebrow">
+        <span class="badge" data-i18n="recorded">gravado</span>
+        <span class="mono">ASP.NET Core · EF Core · SQL Server</span>
+      </p>
+      <h1 data-i18n="title">API de Relatório de SLA</h1>
+      <p class="subtitle" data-i18n="subtitle">
+        API em ASP.NET Core que calcula um relatório de SLA de ordens de serviço no SQL Server via
+        EF Core.
+      </p>
+    </header>
+
+    <main id="main" hidden>
+      <section aria-labelledby="exchangeTitle">
+        <h2 id="exchangeTitle" data-i18n="exchangeTitle">Requisição e resposta</h2>
+        <p class="intro" data-i18n="exchangeIntro"></p>
+        <div id="examples" class="examples"></div>
+      </section>
+
+      <section aria-labelledby="resultTitle">
+        <h2 id="resultTitle" data-i18n="resultTitle">Resultado vindo do banco</h2>
+        <p class="intro" id="resultIntro"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="resultTitle">
+          <table id="resultTable"></table>
+        </div>
+      </section>
+
+      <section aria-labelledby="compareTitle">
+        <h2 id="compareTitle" data-i18n="compareTitle">Mesmo relatório, duas versões</h2>
+        <p class="intro" data-i18n="compareIntro"></p>
+        <p><code id="compareRequest" class="mono"></code></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compareTitle">
+          <table id="compareTable"></table>
+        </div>
+        <p id="sameBody" class="verdict"></p>
+        <div id="versions" class="versions"></div>
+      </section>
+
+      <section aria-labelledby="timingTitle">
+        <h2 id="timingTitle" data-i18n="timingTitle">Tempos (informativo)</h2>
+        <p class="intro" id="timingIntro"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="timingTitle">
+          <table id="timingTable"></table>
+        </div>
+        <p class="muted" id="timingMachine"></p>
+      </section>
+
+      <section aria-labelledby="provenanceTitle">
+        <h2 id="provenanceTitle" data-i18n="provenanceTitle">De onde vêm estes dados</h2>
+        <dl id="provenance" class="facts"></dl>
+        <p class="intro" data-i18n="ciNote"></p>
+        <ul class="links">
+          <li>
+            <a
+              data-i18n="linkSource"
+              href="https://github.com/andreko98/portfolio/tree/main/demos/sla-report/dotnet/SlaReport.Api"
+              target="_blank"
+              rel="noopener"
+              >Código da API</a
+            >
+          </li>
+          <li>
+            <a
+              data-i18n="linkTests"
+              href="https://github.com/andreko98/portfolio/tree/main/demos/sla-report/dotnet/SlaReport.Tests"
+              target="_blank"
+              rel="noopener"
+              >Testes de integração</a
+            >
+          </li>
+          <li>
+            <a
+              data-i18n="linkCi"
+              href="https://github.com/andreko98/portfolio/blob/main/.github/workflows/ci.yml"
+              target="_blank"
+              rel="noopener"
+              >Workflow de CI</a
+            >
+          </li>
+          <li>
+            <a data-i18n="linkEvidence" href="evidence.json">Evidência bruta (evidence.json)</a>
+          </li>
+          <li>
+            <a id="workOrdersLink" data-i18n="linkWorkOrders" href="../work-orders/?lang=pt"
+              >Demo de ordens de serviço</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <script defer src="app.js"></script>
+  </body>
+</html>
