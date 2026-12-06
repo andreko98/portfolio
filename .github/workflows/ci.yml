@@ -37,14 +37,16 @@ jobs:
         image: mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04@sha256:05644dad1266ca3d445d1e8f6d2ebb9a6a03df9a39376e0f7b48917356dca9d9
         env:
           ACCEPT_EULA: 'Y'
-          MSSQL_PID: Developer
+          # SQL Server 2025 edition names (no plain "Developer"):
+          # https://learn.microsoft.com/en-us/sql/linux/configure/environment-variables?view=sql-server-ver17
+          MSSQL_PID: EnterpriseDeveloper
           # Throwaway password for a container that lives only for this job; not a secret.
           MSSQL_SA_PASSWORD: Sla-Ci-Throwaway-1
         ports:
           - 1433:1433
     env:
       SLA_SQL_CONNECTION: Server=localhost,1433;User ID=sa;Password=Sla-Ci-Throwaway-1;TrustServerCertificate=true
-      SLA_MACHINE_LABEL: GitHub Actions ubuntu-latest, SQL Server 2025 Developer container
+      SLA_MACHINE_LABEL: GitHub Actions ubuntu-latest, SQL Server 2025 Enterprise Developer container
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

@@ -184,7 +184,8 @@ integration tests recorded against a real SQL Server.
 - **Proof:** it prints `no pending model changes OK`, `idempotent migration script OK`, `Passed!`
   with 0 failed, and `evidence: deterministic fields match the committed evidence`, and exits 0.
   No `sla_*` database is left on the server. CI runs the same command in the `api` job against
-  a pinned SQL Server 2025 Developer container.
+  a pinned SQL Server 2025 container with `MSSQL_PID: EnterpriseDeveloper` (2025 lists
+  `EnterpriseDeveloper` and `StandardDeveloper`, no plain `Developer`).
 - **Update the evidence** after changing the API or its tests: `npm run verify:api -- --update`
   (optionally with `SLA_MACHINE_LABEL` describing the machine), then commit `evidence.json`.
   `npm run verify` fails while the committed file was recorded from other sources ("stale"), and
