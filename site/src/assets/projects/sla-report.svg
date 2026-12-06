@@ -6,18 +6,18 @@
     <text x="52" y="80" fill="#8f9bb3" font-size="12">HTTP → EF Core → SQL Server · 200 application/json</text>
   </g>
   <g font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#8f9bb3">
-    <text x="32" y="134">aggregation=database · GROUP BY in SQL Server</text>
-    <text x="32" y="210">aggregation=application · counted in C#</text>
+    <text x="32" y="134">aggregation=database · SQL: GROUP BY [w].[Priority]</text>
+    <text x="32" y="210">aggregation=application · C#: rows.GroupBy(o =&gt; o.Priority)</text>
   </g>
   <rect x="32" y="144" width="12" height="26" rx="4" fill="#38bdf8" fill-opacity=".3" stroke="#38bdf8" stroke-width="1.5"/>
   <rect x="32" y="220" width="520" height="26" rx="6" fill="#f87171" fill-opacity=".3" stroke="#f87171" stroke-width="1.5"/>
   <g font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#e4eaf5">
-    <text x="54" y="162">5 rows read</text>
-    <text x="562" y="238">40,001</text>
+    <text x="54" y="162">rowsReadIntoApp: 5</text>
+    <text x="44" y="238">rowsReadIntoApp: 40001</text>
   </g>
   <rect x="32" y="284" width="576" height="48" rx="10" fill="#111a2e" stroke="#19233a"/>
-  <g font-family="system-ui, sans-serif" font-size="16" font-weight="700">
-    <text x="52" y="314" fill="#34d399">same response ✓</text>
-    <text x="400" y="314" fill="#8f9bb3" font-size="13" font-weight="400">2 queries each</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700">
+    <text x="52" y="314" fill="#34d399">sameResponseBody: true</text>
+    <text x="440" y="314" fill="#8f9bb3" font-size="13" font-weight="400">queries: 2 · 2</text>
   </g>
 </svg>

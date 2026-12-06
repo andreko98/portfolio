@@ -113,12 +113,13 @@ const QUOTED = [
     ],
   },
   {
+    // Shared by the PT and EN cards, so it uses the evidence's own field names and plain numbers.
     file: 'site/src/assets/projects/sla-report.svg',
-    locale: 'en-US',
+    locale: null,
     phrases: (n) => [
-      `>${n.databaseRows} rows read<`,
-      `>${n.applicationRows}<`,
-      `>${n.queries} queries each<`,
+      `>rowsReadIntoApp: ${n.databaseRows}<`,
+      `>rowsReadIntoApp: ${n.applicationRows}<`,
+      `>queries: ${n.queries} · ${n.queries}<`,
     ],
   },
 ];
@@ -134,7 +135,7 @@ function quotedTextProblems(evidence) {
     ];
   }
   return QUOTED.flatMap(({ file, locale, phrases }) => {
-    const number = new Intl.NumberFormat(locale);
+    const number = locale ? new Intl.NumberFormat(locale) : { format: String };
     const text = readFileSync(join(repo, file), 'utf8').replace(/\s+/g, ' ');
     const expected = phrases({
       workOrders: number.format(evidence.dataset.workOrders),
