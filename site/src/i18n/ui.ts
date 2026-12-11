@@ -29,8 +29,7 @@ const pt = {
   'home.present': 'atual',
   'home.inProgress': 'em andamento',
   'projects.title': 'Projetos',
-  'projects.description':
-    'Jogos, dashboards e sistemas que rodam aqui mesmo, direto no navegador, sem login.',
+  'projects.description': 'Jogos, dashboards e sistemas que rodam direto no navegador, sem login.',
   'projects.empty': 'Nenhum projeto nesta categoria ainda.',
   'filter.label': 'Filtrar por categoria',
   'filter.all': 'Todos',
@@ -82,7 +81,7 @@ const en: Record<UiKey, string> = {
   'home.inProgress': 'in progress',
   'projects.title': 'Projects',
   'projects.description':
-    'Games, dashboards and systems that run right here in your browser, no sign-in required.',
+    'Games, dashboards and systems that run in your browser, no sign-in required.',
   'projects.empty': 'No projects in this category yet.',
   'filter.label': 'Filter by category',
   'filter.all': 'All',
