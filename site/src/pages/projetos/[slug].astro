@@ -4,7 +4,8 @@ import ProjectView from '../../views/ProjectView.astro';
 import { getProjects } from '../../lib/content';
 
 export const getStaticPaths = (async () => {
-  const projects = await getProjects('pt');
+  // A project with a live URL of its own opens straight from its card: no page here.
+  const projects = (await getProjects('pt')).filter((project) => !project.data.liveUrl);
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }) satisfies GetStaticPaths;
 

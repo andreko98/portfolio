@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { withProjectLink } from './lib/project-link';
 
 const YEAR_MONTH = /^\d{4}-\d{2}$/;
 const yearMonth = z.string().regex(YEAR_MONTH, 'Use o formato YYYY-MM');
@@ -11,13 +12,11 @@ export const PROJECT_CATEGORIES = ['game', 'dashboard', 'system'] as const;
 const projects = defineCollection({
   loader: glob({ pattern: '*/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
-    z.object({
+    withProjectLink({
       title: z.string().min(1),
       summary: z.string().min(1).max(200),
       category: z.enum(PROJECT_CATEGORIES),
       stack: z.array(z.string().min(1)).min(1),
-      /** Path of the demo inside the demos origin, e.g. `/bug-breaker/`. */
-      demoPath: z.string().regex(/^\/[a-z0-9-]+\/$/, 'Use /slug-do-projeto/'),
       thumbnail: image(),
       thumbnailAlt: z.string().min(1),
       publishedAt: z.coerce.date(),

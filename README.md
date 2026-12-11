@@ -47,7 +47,9 @@ npx wrangler pages dev demos/public --port 8788
 ## Conteúdo
 
 - Perfil: `site/src/content/profile/{pt,en}.yaml`
-- Projetos: `site/src/content/projects/{pt,en}/<slug>.md` (schema em `site/src/content.config.ts`)
+- Projetos: `site/src/content/projects/{pt,en}/<slug>.md` (schema em `site/src/content.config.ts`).
+  Cada projeto tem `demoPath` (demo embutida, com página própria) ou `liveUrl` (site próprio em
+  https: o card abre direto em nova aba, sem página), nunca os dois.
 - Textos de interface: `site/src/i18n/ui.ts`
 
 ## Deploy (Cloudflare Workers com static assets)
