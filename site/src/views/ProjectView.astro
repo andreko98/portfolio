@@ -55,7 +55,7 @@ if (isTranslated) alternates[translation] = projectPath(translation, project.slu
       )}
     </header>
 
-    <DemoPlayer title={title} demoPath={demoPath} lang={lang} />
+    {demoPath && <DemoPlayer title={title} demoPath={demoPath} lang={lang} />}
 
     <div class="prose">
       <Content />

@@ -71,10 +71,15 @@ In PowerShell use `curl.exe` instead of `curl`.
 
 - **Does:** lists every project; category buttons filter the cards.
 - **Run:** open `/projetos/` and `/en/projects/`.
-- **Proof:** 6 cards. Clicking "Jogo" / "Game" leaves only "Bug Breaker" and sets that button to
-  `aria-pressed="true"`; "Todos" / "All" brings back all 6. Cumulative layout shift is 0 on a
-  slow load (the filter row is there from the first paint). With JavaScript disabled the filters
-  are hidden and all 6 cards show.
+- **Proof:** 7 cards. Clicking "Jogo" / "Game" leaves only "PortMMO" and "Bug Breaker" and sets
+  that button to `aria-pressed="true"`; "Todos" / "All" brings back all 7. Cumulative layout
+  shift is 0 on a slow load (the filter row is there from the first paint). With JavaScript
+  disabled the filters are hidden and all 7 cards show.
+- **External project:** a project with `liveUrl` instead of `demoPath` (today only PortMMO) has no
+  page of its own. Clicking its card opens `https://portmmo.andrekosch98.workers.dev/` in a new
+  tab and the list stays open in the first tab. Its link has `target="_blank" rel="noopener"`
+  and its accessible name ends with "(abre em nova aba)" / "(opens in a new tab)". The card
+  image is a screenshot of the game in the page language (Campina Orvalhada / Dewy Meadow).
 
 ### Project pages, PT and EN
 

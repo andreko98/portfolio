@@ -12,7 +12,7 @@ interface Props {
 
 const { project, lang, headingLevel: Heading = 'h3' } = Astro.props;
 const t = useTranslations(lang);
-const { title, summary, category, stack, thumbnail, thumbnailAlt, status } = project.data;
+const { title, summary, category, stack, thumbnail, thumbnailAlt, status, liveUrl } = project.data;
 ---
 
 <article class="project-card card" data-category={category}>
@@ -23,7 +23,14 @@ const { title, summary, category, stack, thumbnail, thumbnailAlt, status } = pro
       {status === 'wip' && <span> · {t('status.wip')}</span>}
     </p>
     <Heading class="project-card__title">
-      <a href={projectPath(lang, project.slug)}>{title}</a>
+      {liveUrl ? (
+        <a href={liveUrl} target="_blank" rel="noopener">
+          {title}
+          <span class="visually-hidden">{` ${t('project.opensNewTab')}`}</span>
+        </a>
+      ) : (
+        <a href={projectPath(lang, project.slug)}>{title}</a>
+      )}
     </Heading>
     <p class="project-card__summary">{summary}</p>
     <ul class="tag-list" aria-label={t('project.stack')}>
